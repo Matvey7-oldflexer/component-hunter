@@ -3,6 +3,7 @@
 chromedriver/*
 *pycache*
 *.db
+*.db-journal
 *.log
 .env
 backups/*
