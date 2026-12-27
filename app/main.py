@@ -28,7 +28,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Component Hunter API",
-    description="API для подбора комплектующих ПК (DNSight)",
+    description="API для подбора комплектующих ПК (Component Hunter)",
     version="1.0.0",
     lifespan=lifespan,
 )
