@@ -84,13 +84,13 @@ export const summary = {
       for (const card of cards) {
         const priceDeltaHtml = card.priceDelta !== 0
           ? `<span class="delta ${card.priceDelta > 0 ? 'delta-up' : 'delta-down'}">Δ ${card.priceDelta > 0 ? '+' : ''}${Math.round(card.priceDelta)}</span>`
-          : `<span class="delta delta-neutral">—</span>`;
+          : null;
         const scoreDeltaHtml = card.scoreDelta !== 0
           ? `<span class="delta ${card.scoreDelta > 0 ? 'delta-up' : 'delta-down'}">Δ ${card.scoreDelta > 0 ? '+' : ''}${Math.round(card.scoreDelta)}</span>`
-          : `<span class="delta delta-neutral">—</span>`;
+          : null;
         const benefitDeltaHtml = card.benefitDelta !== 0
           ? `<span class="delta ${card.benefitDelta > 0 ? 'delta-up' : 'delta-down'}">Δ ${card.benefitDelta > 0 ? '+' : ''}${card.benefitDelta.toFixed(4)}</span>`
-          : `<span class="delta delta-neutral">—</span>`;
+          : null;
 
         html += `
           <div class="metric-card">
@@ -98,28 +98,28 @@ export const summary = {
               <div class="metric-icon">
                 <i class="fas ${card.emoji}"></i>
               </div>
-              <span class="badge badge-info" style="font-size: 0.7rem;">${card.name}</span>
+              <span class="badge card-badge">${card.name}</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 1rem;">
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 0.85rem; opacity: 0.7;">Медианная цена</span>
                 <div style="display: flex; align-items: center; gap: 6px;">
                   <span class="price" style="font-size: 1.5rem; font-weight: bold;">${Math.round(card.price)} ₽</span>
-                  ${priceDeltaHtml}
+                  ${priceDeltaHtml || ''}
                 </div>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 0.85rem; opacity: 0.7;">Медианный балл</span>
                 <div style="display: flex; align-items: center; gap: 6px;">
                   <span class="number" style="font-size: 1.5rem; font-weight: bold;">${Math.round(card.score)}</span>
-                  ${scoreDeltaHtml}
+                  ${scoreDeltaHtml || ''}
                 </div>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 0.85rem; opacity: 0.7;">Медианный Benefit</span>
                 <div style="display: flex; align-items: center; gap: 6px;">
                   <span class="number" style="font-size: 1.5rem; font-weight: bold;">${card.benefit.toFixed(4)}</span>
-                  ${benefitDeltaHtml}
+                  ${benefitDeltaHtml || ''}
                 </div>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
@@ -133,7 +133,43 @@ export const summary = {
           </div>
         `;
       }
-      html += "</div>";
+      html += `</div>`;
+      // Добавляем 6-ю карточку для RAM, если её нет
+      const hasRAM = cards.some(c => c.name === 'RAM');
+      if (!hasRAM) {
+        html += `
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-icon">
+                <i class="fas fa-memory"></i>
+              </div>
+              <span class="badge card-badge">RAM</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.85rem; opacity: 0.7;">Медианная цена</span>
+                <span class="price" style="font-size: 1.5rem; font-weight: bold;">— ₽</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.85rem; opacity: 0.7;">Медианный балл</span>
+                <span class="number" style="font-size: 1.5rem; font-weight: bold;">—</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.85rem; opacity: 0.7;">Медианный Benefit</span>
+                <span class="number" style="font-size: 1.5rem; font-weight: bold;">—</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
+                <span style="font-size: 0.85rem; opacity: 0.7;">Товаров (шт.)</span>
+                <span class="number" style="font-size: 1.5rem; font-weight: bold;">—</span>
+              </div>
+            </div>
+            <a href="#" class="btn-link" onclick="window.app.openComponents('RAM'); return false;">
+              Открыть в компонентах →
+            </a>
+          </div>
+        `;
+      }
+      html += `</div>`;
 
       loading.classList.add("hidden");
       content.classList.remove("hidden");

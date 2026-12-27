@@ -122,120 +122,136 @@ export const analytics = {
         return vals.reduce((a, b) => a + b, 0) / vals.length;
       });
 
-      // График цен
+      // График цен — если нет данных, показать заглушку
       const priceCtx = document.getElementById("chart-price");
       if (priceCtx) {
-        new Chart(priceCtx.getContext("2d"), {
-          type: "line",
-          data: {
-            labels: dates,
-            datasets: [{
-              label: "Средняя цена (₽)",
-              data: priceData,
-              borderColor: "#10B981",
-              backgroundColor: "rgba(16, 185, 129, 0.1)",
-              fill: true,
-              tension: 0.4,
-              pointRadius: 3,
-              pointHoverRadius: 5,
-              borderWidth: 2,
-            }],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                backgroundColor: "#111827",
-                titleColor: "#F9FAFB",
-                bodyColor: "#9CA3AF",
-                borderColor: "#1F2937",
-                borderWidth: 1,
-              },
+        if (dates.length === 0 || priceData.length === 0) {
+          priceCtx.getContext("2d").clearRect(0, 0, priceCtx.width, priceCtx.height);
+          priceCtx.getContext("2d").fillStyle = "#9CA3AF";
+          priceCtx.getContext("2d").font = "14px Inter";
+          priceCtx.getContext("2d").textAlign = "center";
+          priceCtx.getContext("2d").fillText("Недостаточно данных для построения графика (нужен парсинг)", priceCtx.width / 2, priceCtx.height / 2);
+        } else {
+          new Chart(priceCtx.getContext("2d"), {
+            type: "line",
+            data: {
+              labels: dates,
+              datasets: [{
+                label: "Средняя цена (₽)",
+                data: priceData,
+                borderColor: "#10B981",
+                backgroundColor: "rgba(16, 185, 129, 0.1)",
+                fill: true,
+                tension: 0.4,
+                pointRadius: 3,
+                pointHoverRadius: 5,
+                borderWidth: 2,
+              }],
             },
-            scales: {
-              y: {
-                grid: { color: "rgba(255,255,255,0.05)" },
-                ticks: { color: "#9CA3AF" },
-                title: {
-                  display: true,
-                  text: "Цена (₽)",
-                  color: "#9CA3AF",
-                  font: { size: 11, weight: 600 },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: "#111827",
+                  titleColor: "#F9FAFB",
+                  bodyColor: "#9CA3AF",
+                  borderColor: "#1F2937",
+                  borderWidth: 1,
                 },
               },
-              x: {
-                grid: { display: false },
-                ticks: { color: "#9CA3AF", maxRotation: 45 },
-                title: {
-                  display: true,
-                  text: "Дата",
-                  color: "#9CA3AF",
-                  font: { size: 11, weight: 600 },
+              scales: {
+                y: {
+                  grid: { color: "rgba(255,255,255,0.05)" },
+                  ticks: { color: "#9CA3AF" },
+                  title: {
+                    display: true,
+                    text: "Цена (₽)",
+                    color: "#9CA3AF",
+                    font: { size: 11, weight: 600 },
+                  },
+                },
+                x: {
+                  grid: { display: false },
+                  ticks: { color: "#9CA3AF", maxRotation: 45 },
+                  title: {
+                    display: true,
+                    text: "Дата",
+                    color: "#9CA3AF",
+                    font: { size: 11, weight: 600 },
+                  },
                 },
               },
             },
-          },
-        });
+          });
+        }
       }
 
-      // График benefit
+      // График benefit — если нет данных, показать заглушку
       const benefitCtx = document.getElementById("chart-benefit");
       if (benefitCtx) {
-        new Chart(benefitCtx.getContext("2d"), {
-          type: "line",
-          data: {
-            labels: dates,
-            datasets: [{
-              label: "Средний Benefit",
-              data: benefitData,
-              borderColor: "#3B82F6",
-              backgroundColor: "rgba(59, 130, 246, 0.1)",
-              fill: true,
-              tension: 0.4,
-              pointRadius: 3,
-              pointHoverRadius: 5,
-              borderWidth: 2,
-            }],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                backgroundColor: "#111827",
-                titleColor: "#F9FAFB",
-                bodyColor: "#9CA3AF",
-                borderColor: "#1F2937",
-                borderWidth: 1,
-              },
+        if (dates.length === 0 || benefitData.length === 0) {
+          benefitCtx.getContext("2d").clearRect(0, 0, benefitCtx.width, benefitCtx.height);
+          benefitCtx.getContext("2d").fillStyle = "#9CA3AF";
+          benefitCtx.getContext("2d").font = "14px Inter";
+          benefitCtx.getContext("2d").textAlign = "center";
+          benefitCtx.getContext("2d").fillText("Недостаточно данных для построения графика (нужен парсинг)", benefitCtx.width / 2, benefitCtx.height / 2);
+        } else {
+          new Chart(benefitCtx.getContext("2d"), {
+            type: "line",
+            data: {
+              labels: dates,
+              datasets: [{
+                label: "Средний Benefit",
+                data: benefitData,
+                borderColor: "#3B82F6",
+                backgroundColor: "rgba(59, 130, 246, 0.1)",
+                fill: true,
+                tension: 0.4,
+                pointRadius: 3,
+                pointHoverRadius: 5,
+                borderWidth: 2,
+              }],
             },
-            scales: {
-              y: {
-                grid: { color: "rgba(255,255,255,0.05)" },
-                ticks: { color: "#9CA3AF" },
-                title: {
-                  display: true,
-                  text: "Benefit",
-                  color: "#9CA3AF",
-                  font: { size: 11, weight: 600 },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: "#111827",
+                  titleColor: "#F9FAFB",
+                  bodyColor: "#9CA3AF",
+                  borderColor: "#1F2937",
+                  borderWidth: 1,
                 },
               },
-              x: {
-                grid: { display: false },
-                ticks: { color: "#9CA3AF", maxRotation: 45 },
-                title: {
-                  display: true,
-                  text: "Дата",
-                  color: "#9CA3AF",
-                  font: { size: 11, weight: 600 },
+              scales: {
+                y: {
+                  grid: { color: "rgba(255,255,255,0.05)" },
+                  ticks: { color: "#9CA3AF" },
+                  title: {
+                    display: true,
+                    text: "Benefit",
+                    color: "#9CA3AF",
+                    font: { size: 11, weight: 600 },
+                  },
+                },
+                x: {
+                  grid: { display: false },
+                  ticks: { color: "#9CA3AF", maxRotation: 45 },
+                  title: {
+                    display: true,
+                    text: "Дата",
+                    color: "#9CA3AF",
+                    font: { size: 11, weight: 600 },
+                  },
                 },
               },
             },
-          },
-        });
+          });
+        }
       }
     } catch (e) {
       console.error("Error rendering charts:", e);
