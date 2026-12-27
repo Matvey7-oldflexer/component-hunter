@@ -1,4 +1,4 @@
-# PLAN.md — План развития проекта Component Hunter (DNSight)
+# PLAN.md — План развития проекта Component Hunter
 
 ## 1. Текущее состояние
 
@@ -9,9 +9,9 @@
 | Типов компонентов | 8 (CPU, GPU, Motherboard, RAM, PSU, Storage, Case, Cooler) |
 | SQLAlchemy моделей | 12 |
 | Alembic миграций | 9 (включая change_log, assistant_states) |
-| Ветка разработки | `refactor` |
+| Ветка разработки | `no-streamlit` |
 | Текущий UI | FastAPI + HTML/JS (Streamlit полностью удалён) |
-| Docker | Dockerfile backend + frontend, docker-compose.yml |
+| Docker | Не используется (развёртывание через uvicorn) |
 | CI/CD | GitHub Actions (CI + CD) |
 
 ## 2. Завершённые эпики
@@ -120,7 +120,6 @@
 2. Все 16 HTML/JS страниц открываются и работают в браузере
 3. Streamlit полностью удалён (app.py, dashboard/ удалены)
 4. Все тесты проходят (кроме известных legacy 실패)
-5. Dockerfile и docker-compose собираются и запускаются
 6. CI/CD pipeline зелёный на всех пушах
 7. PLAN.md, README.md, ARCHITECTURE.md отражают текущее состояние
 8. Все коммиты в истории на английском

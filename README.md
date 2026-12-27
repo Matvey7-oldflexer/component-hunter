@@ -1,8 +1,8 @@
-# DNSight
+# Component Hunter
 
 Python 3.10+ | SQLite | FastAPI | HTML/JS | Apache-2.0 License
 
-DNSight — инструмент для автоматического сбора и анализа комплектующих ПК с DNS-Shop и PassMark. Рассчитывает метрику выгодности Benefit = Score / Price, ведёт историю цен, бенчмарков и выгодности, предоставляет REST API и HTML/JS фронтенд для подбора сборок.
+Component Hunter — инструмент для автоматического сбора и анализа комплектующих ПК с DNS-Shop и PassMark. Рассчитывает метрику выгодности Benefit = Score / Price, ведёт историю цен, бенчмарков и выгодности, предоставляет REST API и HTML/JS фронтенд для подбора сборок.
 
 ## Возможности
 
@@ -105,8 +105,6 @@ component-hunter/
 ├── requirements.txt
 ├── alembic.ini              # Конфигурация Alembic
 ├── run_parser.py            # Точка входа для парсинга DNS
-├── Dockerfile               # Сохранён в репозитории, но не используется (Docker отменён)
-├── docker-compose.yml       # Сохранён в репозитории, но не используется (Docker отменён)
 ├── .github/workflows/       # CI/CD (GitHub Actions)
 ├── CHANGELOG.md             # История изменений
 ├── CONTRIBUTING.md          # Руководство для контрибьюторов
@@ -118,8 +116,8 @@ component-hunter/
 
 1. Клонировать репозиторий:
    ```bash
-   git clone https://github.com/oldflexer/dnsight.git
-   cd dnsight
+   git clone https://github.com/Matvey7-oldflexer/component-hunter.git
+   cd component-hunter
    ```
 
 2. Создать виртуальное окружение:
@@ -264,7 +262,7 @@ python scripts/backup_db.py --vacuum
 ```bash
 pytest tests/
 ```
-На данный момент: 591 теста, все проходят.
+На данный момент: 607 теста, все проходят.
 
 ## Планы по развитию
 
@@ -286,7 +284,7 @@ pytest tests/
 
 Проект распространяется под лицензией **Apache License 2.0**. Подробнее в файле [LICENSE](LICENSE).
 
-Название «Component Hunter» / «DNSight» и логотип не лицензируются: использование названия для продвижения производных продуктов без письменного разрешения правообладателя запрещено (п. 6 Apache-2.0). Производные работы не должны создавать впечатление аффилиации с данным проектом.
+Название «Component Hunter» и логотип не лицензируются: использование названия для продвижения производных продуктов без письменного разрешения правообладателя запрещено (п. 6 Apache-2.0). Производные работы не должны создавать впечатление аффилиации с данным проектом.
 
 ## Авторы
 
