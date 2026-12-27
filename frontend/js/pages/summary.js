@@ -3,7 +3,10 @@ import api from "../api.js";
 export const summary = {
   async render(container, api) {
     container.innerHTML = `
-      <h1><i class="fas fa-chart-simple"></i> Общая сводка</h1>
+      <div class="section-header">
+        <h1><i class="fas fa-chart-simple"></i> Общая сводка</h1>
+        <p>Ключевые метрики по категориям компонентов</p>
+      </div>
       <div id="summary-loading" class="card">
         <div class="spinner"></div> Загрузка данных...
       </div>
@@ -90,33 +93,38 @@ export const summary = {
           : `<span class="delta delta-neutral">—</span>`;
 
         html += `
-          <div class="card">
-            <h3><i class="fas ${card.emoji}"></i> ${card.name}</h3>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-icon">
+                <i class="fas ${card.emoji}"></i>
+              </div>
+              <span class="badge badge-info" style="font-size: 0.7rem;">${card.name}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
               <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.85rem; opacity: 0.7;">Медианная цена (₽)</span>
+                <span style="font-size: 0.85rem; opacity: 0.7;">Медианная цена</span>
                 <div style="display: flex; align-items: center; gap: 6px;">
-                  <span style="font-size: 1.5rem; font-weight: bold;">${Math.round(card.price)}</span>
+                  <span class="price" style="font-size: 1.5rem; font-weight: bold;">${Math.round(card.price)} ₽</span>
                   ${priceDeltaHtml}
                 </div>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 0.85rem; opacity: 0.7;">Медианный балл</span>
                 <div style="display: flex; align-items: center; gap: 6px;">
-                  <span style="font-size: 1.5rem; font-weight: bold;">${Math.round(card.score)}</span>
+                  <span class="number" style="font-size: 1.5rem; font-weight: bold;">${Math.round(card.score)}</span>
                   ${scoreDeltaHtml}
                 </div>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span style="font-size: 0.85rem; opacity: 0.7;">Медианный Benefit</span>
                 <div style="display: flex; align-items: center; gap: 6px;">
-                  <span style="font-size: 1.5rem; font-weight: bold;">${card.benefit.toFixed(4)}</span>
+                  <span class="number" style="font-size: 1.5rem; font-weight: bold;">${card.benefit.toFixed(4)}</span>
                   ${benefitDeltaHtml}
                 </div>
               </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
                 <span style="font-size: 0.85rem; opacity: 0.7;">Товаров (шт.)</span>
-                <span style="font-size: 1.5rem; font-weight: bold;">${card.count}</span>
+                <span class="number" style="font-size: 1.5rem; font-weight: bold;">${card.count}</span>
               </div>
             </div>
             <a href="#" class="btn-link" onclick="window.app.openComponents('${card.name}'); return false;">

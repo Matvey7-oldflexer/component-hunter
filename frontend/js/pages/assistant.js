@@ -4,23 +4,41 @@ export const assistant = {
   sessionId: null,
   async render(container, api) {
     container.innerHTML = `
-      <h1><i class="fas fa-robot"></i> Ассистент подбора ПК</h1>
+      <div class="section-header">
+        <h1><i class="fas fa-robot"></i> Ассистент подбора ПК</h1>
+        <p>Поэтапный подбор совместимых компонентов</p>
+      </div>
       <div id="assistant-loading" class="card">
         <div class="spinner"></div> Инициализация...
       </div>
       <div id="assistant-content" class="hidden">
-        <div class="metric-grid">
-          <div class="metric">
-            <span class="metric-label">Общая стоимость</span>
-            <span class="metric-value" id="assistant-total-price">—</span>
+        <div class="grid grid-cols-3">
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-icon">
+                <i class="fas fa-rupee-sign"></i>
+              </div>
+              <span class="metric-label">Общая стоимость</span>
+            </div>
+            <div class="metric-value" id="assistant-total-price">—</div>
           </div>
-          <div class="metric">
-            <span class="metric-label">TDP системы</span>
-            <span class="metric-value" id="assistant-total-tdp">—</span>
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-icon">
+                <i class="fas fa-fire"></i>
+              </div>
+              <span class="metric-label">TDP системы</span>
+            </div>
+            <div class="metric-value" id="assistant-total-tdp">—</div>
           </div>
-          <div class="metric">
-            <span class="metric-label">Реком. БП</span>
-            <span class="metric-value" id="assistant-psu">—</span>
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-icon">
+                <i class="fas fa-plug"></i>
+              </div>
+              <span class="metric-label">Реком. БП</span>
+            </div>
+            <div class="metric-value" id="assistant-psu">—</div>
           </div>
         </div>
         <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
@@ -63,16 +81,12 @@ export const assistant = {
     });
 
     async function renderState(state) {
-      document.getElementById("assistant-total-price").textContent = window.app.formatPrice(
-        state.total_price
-      );
+      document.getElementById("assistant-total-price").textContent = window.app.formatPrice(state.total_price);
       document.getElementById("assistant-total-tdp").textContent = state.total_tdp + " Вт";
-      document.getElementById("assistant-psu").textContent =
-        Math.round(state.total_tdp * 1.5) + " Вт";
+      document.getElementById("assistant-psu").textContent = Math.round(state.total_tdp * 1.5) + " Вт";
 
       const steps = await api.getSteps();
-      let stepsHtml =
-        "<div style=\"display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;\">";
+      let stepsHtml = "<div style=\"display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;\">";
       for (const step of steps) {
         const isSelected = state.selected_components?.[step] ? "selected" : "";
         const isCurrent = state.current_step === step ? "current" : "";
@@ -116,12 +130,16 @@ export const assistant = {
       if (!options || options.length === 0) {
         html += "<p>Нет доступных вариантов.</p>";
       } else {
-        html += "<div class=\"grid grid-cols-4\">";
+        html += "<div class=\"grid grid-cols-3\">";
         for (const opt of options) {
-          html += `<div class="card" style="padding: 1rem;">
-            <div class="image-placeholder">${opt.image_url ? `<img src="${opt.image_url}" style="width:100%;height:100%;object-fit:cover;border-radius:0.5rem;">` : "—"}</div>
-            <div class="component-name">${opt.name}</div>
-            <div class="component-price">${window.app.formatPrice(opt.price)}</div>
+          html += `<div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-icon">
+                <i class="fas ${getComponentIcon(opt.type || step)}"></i>
+              </div>
+              <span class="metric-label">${opt.name}</span>
+            </div>
+            <div class="metric-value">${window.app.formatPrice(opt.price)}</div>
             <button class="btn btn-success btn-sm" style="width: 100%; margin-top: 0.5rem;" onclick="selectComponent('${step}', ${opt.id})">Выбрать</button>
           </div>`;
         }
@@ -135,7 +153,8 @@ export const assistant = {
         const state = await api.selectComponent(this.sessionId, step, productId);
         renderState(state);
       } catch (e) {
-        window.app.showAlert(container, `Ошибка выбора компонента: ${e.message}`);
+        const msg = e.message || String(e) || "Неизвестная ошибка";
+        window.app.showAlert(container, `Ошибка выбора компонента: ${msg}`);
       }
     };
 
@@ -164,15 +183,13 @@ export const assistant = {
       if (!summary.is_complete) {
         return;
       }
-      let html = `<h3>Итоговая сборка</h3><table>
-        <thead><tr><th>Тип</th><th>Название</th><th>Цена</th><th>Benefit</th></tr></thead><tbody>`;
+      let html = `<h3>Итоговая сборка</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>Тип</th><th>Название</th><th>Цена</th><th>Benefit</th></tr></thead><tbody>`;
       for (const comp of summary.components) {
-        html += `<tr><td>${comp.type}</td><td>${comp.name}</td><td>${window.app.formatPrice(comp.price)}</td><td>${comp.benefit?.toFixed(4) || "—"}</td></tr>`;
+        html += `<tr><td>${comp.type}</td><td>${comp.name}</td><td class="price">${window.app.formatPrice(comp.price)}</td><td>${comp.benefit?.toFixed(4) || "—"}</td></tr>`;
       }
-      html += "</tbody></table>";
-      html += `<div class="metric"><span class="metric-label">Итоговая стоимость</span><span class="metric-value">${window.app.formatPrice(summary.total_price)}</span></div>`;
-      html +=
-        "<button class=\"btn btn-success\" onclick=\"saveBuildFromAssistant()\">Сохранить сборку</button>";
+      html += `</tbody></table>`;
+      html += `<div class="metric" style="margin-top: 1rem;"><span class="metric-label">Итоговая стоимость</span><span class="metric-value">${window.app.formatPrice(summary.total_price)}</span></div>`;
+      html += `<button class="btn btn-success" onclick="saveBuildFromAssistant()">Сохранить сборку</button>`;
       summaryEl.innerHTML = html;
     }
 
@@ -191,10 +208,11 @@ export const assistant = {
           total_tdp: summary.total_tdp,
           recommended_psu_power: Math.round(summary.total_tdp * 1.5),
         });
-        alert("Сборка сохранена!");
+        window.app.showAlert(container, "Сборка сохранена!", "success");
         window.app.navigateTo("builds");
       } catch (e) {
-        window.app.showAlert(container, `Ошибка сохранения: ${e.message}`);
+        const msg = e.message || String(e) || "Неизвестная ошибка";
+        window.app.showAlert(container, `Ошибка сохранения: ${msg}`);
       }
     };
 
@@ -228,5 +246,19 @@ export const assistant = {
       });
   },
 };
+
+function getComponentIcon(type) {
+  const icons = {
+    CPU: "fa-microchip",
+    GPU: "fa-vr-cardboard",
+    Motherboard: "fa-border-all",
+    RAM: "fa-memory",
+    Case: "fa-desktop",
+    Cooler: "fa-fan",
+    PSU: "fa-plug",
+    Storage: "fa-hdd",
+  };
+  return icons[type] || "fa-table";
+}
 
 window.app.pages.assistant = assistant;

@@ -3,13 +3,21 @@ import api from "../api.js";
 export const queries = {
   async render(container, api) {
     container.innerHTML = `
-      <h1><i class="fas fa-search"></i> Запросы к данным</h1>
-      <div class="card" style="margin-bottom: 1rem;">
-        <select id="query-type-select" style="width: auto; margin-right: 1rem;"></select>
-        <button class="btn btn-primary" id="btn-load-query">Загрузить</button>
+      <div class="section-header">
+        <h1><i class="fas fa-search"></i> Запросы к данным</h1>
+        <p>Выберите тип компонента для просмотра данных из базы</p>
       </div>
-      <div id="queries-loading" class="card">
-        <div class="spinner"></div> Загрузка...
+      <div class="card" style="margin-bottom: 1rem;">
+        <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+          <label style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 500; white-space: nowrap;">
+            Тип компонента
+          </label>
+          <select id="query-type-select" class="input" style="width: auto; min-width: 200px;"></select>
+          <button class="btn btn-primary" id="btn-load-query"><i class="fas fa-search"></i> Загрузить</button>
+        </div>
+      </div>
+      <div id="queries-loading" class="card" style="display: none;">
+        <div class="spinner"></div> Загрузка данных...
       </div>
       <div id="queries-content" class="hidden">
         <div id="queries-table"></div>
@@ -39,15 +47,22 @@ export const queries = {
         return;
       }
       try {
-        loading.classList.remove("hidden");
+        loadBtn.disabled = true;
+        loadBtn.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> Загрузка...';
+        loading.style.display = "block";
         content.classList.add("hidden");
         const data = await api.getQueryData(type);
-        renderData(data);
-        loading.classList.add("hidden");
+        loadBtn.disabled = false;
+        loadBtn.innerHTML = '<i class="fas fa-search"></i> Загрузить';
+        loading.style.display = "none";
         content.classList.remove("hidden");
+        renderData(data);
       } catch (e) {
-        window.app.showAlert(container, `Ошибка загрузки данных: ${e.message}`);
-        loading.classList.add("hidden");
+        loadBtn.disabled = false;
+        loadBtn.innerHTML = '<i class="fas fa-search"></i> Загрузить';
+        loading.style.display = "none";
+        const msg = e.message || String(e) || "Неизвестная ошибка";
+        window.app.showAlert(container, `Ошибка загрузки данных: ${msg}`);
       }
     });
 
@@ -64,7 +79,7 @@ export const queries = {
         return;
       }
       const cols = Object.keys(data[0]);
-      let html = `<div class="table-wrap"><table><thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>`;
+      let html = `<div class="table-wrap"><table class="data-table"><thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>`;
       for (const row of data) {
         html += `<tr>${cols.map((c) => {
           let val = row[c] !== null ? row[c] : "—";
