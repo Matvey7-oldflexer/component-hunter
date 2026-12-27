@@ -6,9 +6,13 @@
 (проверка HTTP ответов).
 """
 
+import importlib.util
+
 import pytest
 from fastapi.testclient import TestClient
 from app.main import app
+
+_PLAYWRIGHT_AVAILABLE = importlib.util.find_spec("playwright") is not None
 
 
 @pytest.fixture
@@ -162,7 +166,7 @@ def test_html_page_accessible(client, page):
 @pytest.mark.e2e
 @pytest.mark.playwright
 @pytest.mark.skipif(
-    pytest.importorskip("playwright", reason="Playwright не установлен") is None,
+    not _PLAYWRIGHT_AVAILABLE,
     reason="Playwright не установлен",
 )
 def test_homepage_loads_in_browser(page):
@@ -174,7 +178,7 @@ def test_homepage_loads_in_browser(page):
 @pytest.mark.e2e
 @pytest.mark.playwright
 @pytest.mark.skipif(
-    pytest.importorskip("playwright", reason="Playwright не установлен") is None,
+    not _PLAYWRIGHT_AVAILABLE,
     reason="Playwright не установлен",
 )
 def test_components_page_loads_in_browser(page):

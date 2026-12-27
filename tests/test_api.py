@@ -216,6 +216,7 @@ def test_get_updated_setting():
     assert data["value"] == "test_value_123"
 
 
+@_needs_redis
 def test_start_dns_parsing():
     """Запуск DNS парсинга — возвращает task_id."""
     resp = client.post(
