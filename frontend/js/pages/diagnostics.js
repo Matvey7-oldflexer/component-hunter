@@ -58,6 +58,11 @@ export const diagnostics = {
           Всего: <strong>${(disk.total_bytes / 1e9).toFixed(2)} ГБ</strong><br>
           Использовано: <strong>${(disk.used_bytes / 1e9).toFixed(2)} ГБ</strong><br>
           Свободно: <strong>${(disk.free_bytes / 1e9).toFixed(2)} ГБ</strong> (${disk.free_percent}%)
+          <div style="margin-top: 0.5rem;">
+            <div style="background-color: var(--border); border-radius: var(--radius-md); height: 8px; width: 100%; overflow: hidden;">
+              <div style="background-color: var(--accent); height: 100%; width: ${disk.free_percent}%; transition: width 0.5s ease;"></div>
+            </div>
+          </div>
         `;
       } else {
         diskEl.innerHTML = `<span style="color: var(--error);">● ОШИБКА</span><br>${disk.error || "—"}`;
