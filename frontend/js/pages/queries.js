@@ -52,16 +52,30 @@ export const queries = {
     });
 
     function renderData(data) {
+      const tableEl = document.getElementById("queries-table");
       if (!data || data.length === 0) {
-        tableEl.innerHTML = "<p>Нет данных.</p>";
+        tableEl.innerHTML = `
+          <div class="table-empty">
+            <i class="fas fa-search"></i>
+            <h3>Нет данных</h3>
+            <p>По выбранному типу запроса записей не найдено.</p>
+          </div>
+        `;
         return;
       }
       const cols = Object.keys(data[0]);
-      let html = `<table><thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>`;
+      let html = `<div class="table-wrap"><table><thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>`;
       for (const row of data) {
-        html += `<tr>${cols.map((c) => `<td>${row[c] !== null ? row[c] : "—"}</td>`).join("")}</tr>`;
+        html += `<tr>${cols.map((c) => {
+          let val = row[c] !== null ? row[c] : "—";
+          if (c === "benefit" && typeof val === "number") {
+            const badgeClass = val > 2 ? "benefit-badge-high" : val > 0.5 ? "benefit-badge-med" : "benefit-badge-low";
+            val = `<span class="benefit-badge ${badgeClass}">${val.toFixed(4)}</span>`;
+          }
+          return `<td>${val}</td>`;
+        }).join("")}</tr>`;
       }
-      html += "</tbody></table>";
+      html += "</tbody></table></div>";
       tableEl.innerHTML = html;
     }
 
