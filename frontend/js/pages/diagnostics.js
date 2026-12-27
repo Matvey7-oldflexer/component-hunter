@@ -3,24 +3,29 @@ import api from "../api.js";
 export const diagnostics = {
   async render(container, api) {
     container.innerHTML = `
-      <h1><i class="fas fa-hospital"></i> Диагностика системы</h1>
+      <div class="section-header">
+        <h1><i class="fas fa-hospital"></i> Диагностика системы</h1>
+        <p>Состояние базы данных, диска и целостности системы</p>
+      </div>
       <div class="grid grid-cols-3">
         <div class="card">
-          <h3>База данных</h3>
-          <div id="db-status" class="card">Загрузка...</div>
+          <h3><i class="fas fa-database"></i> База данных</h3>
+          <div id="db-status" class="card" style="margin-top: 0.5rem; padding: 1rem;">Загрузка...</div>
         </div>
         <div class="card">
-          <h3>Диск</h3>
-          <div id="disk-status" class="card">Загрузка...</div>
+          <h3><i class="fas fa-hdd"></i> Диск</h3>
+          <div id="disk-status" class="card" style="margin-top: 0.5rem; padding: 1rem;">Загрузка...</div>
         </div>
         <div class="card">
-          <h3>Целостность SQLite</h3>
-          <div id="integrity-status" class="card">Загрузка...</div>
+          <h3><i class="fas fa-shield-alt"></i> Целостность SQLite</h3>
+          <div id="integrity-status" class="card" style="margin-top: 0.5rem; padding: 1rem;">Загрузка...</div>
         </div>
       </div>
-      <div class="card" style="margin-top: 1rem;">
-        <h3>Временная метка</h3>
-        <div id="timestamp" class="card">—</div>
+      <div class="card" style="margin-top: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3>Временная метка сервера</h3>
+        </div>
+        <div id="timestamp" class="card" style="margin-top: 0.5rem; padding: 1rem;">—</div>
       </div>
     `;
 
@@ -35,10 +40,10 @@ export const diagnostics = {
         const tables = db.tables || {};
         dbEl.innerHTML = `
           <span style="color: var(--success);">● OK</span><br>
-          Товары: ${tables.products || 0}<br>
-          Модели: ${tables.models || 0}<br>
-          Типы: ${tables.product_types || 0}<br>
-          Изменения: ${tables.changelog || 0}
+          Товары: <strong>${tables.products || 0}</strong><br>
+          Модели: <strong>${tables.models || 0}</strong><br>
+          Типы: <strong>${tables.product_types || 0}</strong><br>
+          Изменения: <strong>${tables.changelog || 0}</strong>
         `;
       } else {
         dbEl.innerHTML = `<span style="color: var(--error);">● ОШИБКА</span><br>${db.error || "—"}`;
@@ -50,10 +55,9 @@ export const diagnostics = {
       if (disk.status === "ok") {
         diskEl.innerHTML = `
           <span style="color: var(--success);">● OK</span><br>
-          Всего: ${(disk.total_bytes / 1e9).toFixed(2)} ГБ<br>
-          Использовано: ${(disk.used_bytes / 1e9).toFixed(2)} ГБ<br>
-          Свободно: ${(disk.free_bytes / 1e9).toFixed(2)} ГБ<br>
-          Свободно: ${disk.free_percent}%
+          Всего: <strong>${(disk.total_bytes / 1e9).toFixed(2)} ГБ</strong><br>
+          Использовано: <strong>${(disk.used_bytes / 1e9).toFixed(2)} ГБ</strong><br>
+          Свободно: <strong>${(disk.free_bytes / 1e9).toFixed(2)} ГБ</strong> (${disk.free_percent}%)
         `;
       } else {
         diskEl.innerHTML = `<span style="color: var(--error);">● ОШИБКА</span><br>${disk.error || "—"}`;
@@ -69,12 +73,11 @@ export const diagnostics = {
         integrityEl.innerHTML = `<span style="color: var(--error);">● ОШИБКА</span><br>${integrity.error || "—"}`;
       }
     } catch (e) {
-      window.app.showAlert(container, `Ошибка загрузки диагностики: ${e.message}`);
+      const msg = e.message || String(e) || "Неизвестная ошибка";
+      window.app.showAlert(container, `Ошибка загрузки диагностики: ${msg}`);
     }
   },
 };
-
-window.app.pages.diagnostics = diagnostics;
 
 /**
  * Форматировать ISO-дату в человеческий вид: 27 декабря 2026, 14:32:23 (МСК)
@@ -96,3 +99,5 @@ function formatDateTime(isoString) {
     return isoString;
   }
 }
+
+window.app.pages.diagnostics = diagnostics;

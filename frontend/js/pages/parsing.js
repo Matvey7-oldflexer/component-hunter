@@ -3,18 +3,21 @@ import api from "../api.js";
 export const parsing = {
   async render(container, api) {
     container.innerHTML = `
-      <h1><i class="fas fa-download"></i> Парсинг и обновление данных</h1>
+      <div class="section-header">
+        <h1><i class="fas fa-download"></i> Парсинг и обновление данных</h1>
+        <p>Сбор товаров с DNS-Shop.ru и обновление скоров CPU/GPU из PassMark</p>
+      </div>
       <div class="grid grid-cols-3">
         <div class="card">
-          <h3>DNS-Shop парсер</h3>
+          <h3><i class="fas fa-download"></i> DNS-Shop парсер</h3>
           <p>Парсинг товаров с DNS-Shop.ru</p>
-          <button class="btn btn-primary" id="btn-dns"><i class="fas fa-download"></i> Запустить DNS парсинг</button>
+          <button class="btn btn-secondary" id="btn-dns"><i class="fas fa-download"></i> Запустить DNS парсинг</button>
           <div id="dns-status" style="margin-top: 1rem;"></div>
         </div>
         <div class="card">
-          <h3>PassMark бенчмарк</h3>
+          <h3><i class="fas fa-chart-bar"></i> PassMark бенчмарк</h3>
           <p>Обновление скоров CPU и GPU</p>
-          <div style="margin-bottom: 1rem; display: flex; gap: 1.5rem; flex-wrap: wrap;">
+          <div style="margin-bottom: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
             <label class="checkbox-item" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
               <input type="checkbox" id="cb-cpu" checked style="accent-color: var(--accent); width: 1rem; height: 1rem; flex-shrink: 0;">
               <span>CPU</span>
@@ -24,21 +27,25 @@ export const parsing = {
               <span>GPU</span>
             </label>
           </div>
-          <button class="btn btn-primary" id="btn-passmark"><i class="fas fa-chart-bar"></i> Обновить PassMark</button>
+          <button class="btn btn-secondary" id="btn-passmark"><i class="fas fa-chart-bar"></i> Обновить PassMark</button>
           <div id="passmark-status" style="margin-top: 1rem;"></div>
         </div>
         <div class="card">
-          <h3>Пересчёт баллов</h3>
+          <h3><i class="fas fa-calculator"></i> Пересчёт баллов</h3>
           <p>Пересчёт Benefit для всех компонентов</p>
-          <button class="btn btn-primary" id="btn-recalc"><i class="fas fa-calculator"></i> Запустить пересчёт</button>
+          <button class="btn btn-secondary" id="btn-recalc"><i class="fas fa-calculator"></i> Запустить пересчёт</button>
           <div id="recalc-status" style="margin-top: 1rem;"></div>
         </div>
       </div>
       <div class="card" style="margin-top: 1rem;">
-        <h3>Полный цикл</h3>
-        <p>DNS → PassMark → Пересчёт баллов</p>
-        <button class="btn btn-success" id="btn-full-cycle"><i class="fas fa-sync-alt"></i> Запустить полный цикл</button>
-        <div id="full-cycle-status" style="margin-top: 1rem;"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3><i class="fas fa-sync-alt"></i> Полный цикл</h3>
+        </div>
+        <div style="margin-top: 1rem;">
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">DNS → PassMark → Пересчёт баллов</p>
+          <button class="btn btn-success" id="btn-full-cycle"><i class="fas fa-sync-alt"></i> Запустить полный цикл</button>
+          <div id="full-cycle-status" style="margin-top: 1rem;"></div>
+        </div>
       </div>
     `;
 

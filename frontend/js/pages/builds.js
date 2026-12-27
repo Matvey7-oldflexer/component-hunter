@@ -3,12 +3,15 @@ import api from "../api.js";
 export const builds = {
   async render(container, api) {
     container.innerHTML = `
-      <h1><i class="fas fa-cube"></i> Сохранённые сборки</h1>
+      <div class="section-header">
+        <h1><i class="fas fa-cube"></i> Сохранённые сборки</h1>
+        <p>Ваши собраные конфигурации ПК</p>
+      </div>
       <div class="card" style="margin-bottom: 1rem;">
-        <button class="btn btn-success" id="refresh-builds"><i class="fas fa-refresh"></i> Обновить</button>
+        <button class="btn btn-secondary" id="refresh-builds"><i class="fas fa-refresh"></i> Обновить</button>
       </div>
       <div id="builds-loading" class="card">
-        <div class="spinner"></div> Загрузка...
+        <div class="spinner"></div> Загрузка данных...
       </div>
       <div id="builds-content" class="hidden">
         <div id="builds-list"></div>
@@ -32,40 +35,50 @@ export const builds = {
         content.classList.remove("hidden");
       } catch (e) {
         loading.classList.add("hidden");
-        window.app.showAlert(container, `Ошибка загрузки сборок: ${e.message}`);
+        const msg = e.message || String(e) || "Неизвестная ошибка";
+        window.app.showAlert(container, `Ошибка загрузки сборок: ${msg}`);
       }
     }
 
     function renderBuilds(builds) {
       if (!builds || builds.length === 0) {
-        list.innerHTML = "<p>Нет сохранённых сборок.</p>";
+        list.innerHTML = '<div class="table-empty"><i class="fas fa-cube"></i><h3>Нет сохранённых сборок</h3><p>Создайте первую сборку через ассистента подбора</p></div>';
         return;
       }
 
       let html = "<div class=\"grid grid-cols-3\">";
       for (const b of builds) {
         html += `
-          <div class="card">
-            <h3>${b.name}</h3>
-            <div class="metric">
-              <span class="metric-label">Стоимость</span>
-              <span class="metric-value">${window.app.formatPrice(b.total_price)}</span>
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-icon">
+                <i class="fas fa-cube"></i>
+              </div>
+              <div>
+                <div class="metric-label">${b.name}</div>
+              </div>
             </div>
-            <div class="metric">
-              <span class="metric-label">Benefit</span>
-              <span class="metric-value">${b.total_benefit?.toFixed(2) || "—"}</span>
-            </div>
-            <div class="metric">
-              <span class="metric-label">TDP</span>
-              <span class="metric-value">${b.total_tdp || 0} Вт</span>
-            </div>
-            <div class="metric">
-              <span class="metric-label">Реком. БП</span>
-              <span class="metric-value">${b.recommended_psu_power || 0} Вт</span>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.85rem; color: var(--text-secondary);">Стоимость</span>
+                <span class="price" style="font-size: 1.25rem; font-weight: bold;">${window.app.formatPrice(b.total_price)}</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.85rem; color: var(--text-secondary);">Benefit</span>
+                <span class="number" style="font-size: 1.25rem; font-weight: bold;">${b.total_benefit?.toFixed(2) || "—"}</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.85rem; color: var(--text-secondary);">TDP</span>
+                <span class="number" style="font-size: 1.25rem; font-weight: bold;">${b.total_tdp || 0} Вт</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.85rem; color: var(--text-secondary);">Реком. БП</span>
+                <span class="number" style="font-size: 1.25rem; font-weight: bold;">${b.recommended_psu_power || 0} Вт</span>
+              </div>
             </div>
             <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
               <button class="btn btn-secondary btn-sm" onclick="viewBuild(${b.id})">Подробнее</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteBuild(${b.id})">Удалить</button>
+              <button class="btn btn-secondary btn-sm" onclick="deleteBuild(${b.id})">Удалить</button>
             </div>
           </div>
         `;
@@ -79,7 +92,10 @@ export const builds = {
         const build = await api.getBuild(id);
         list.innerHTML = `
           <div class="card">
-            <h2>${build.name}</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <h2>${build.name}</h2>
+              <button class="btn btn-secondary btn-sm" onclick="loadBuilds()">Назад</button>
+            </div>
             <div class="grid grid-cols-4">
               <div class="metric">
                 <span class="metric-label">Стоимость</span>
@@ -98,33 +114,36 @@ export const builds = {
                 <span class="metric-value">${build.recommended_psu_power || 0} Вт</span>
               </div>
             </div>
-            <h3>Комплектующие:</h3>
-            <table>
-              <thead><tr><th>Тип</th><th>Название</th><th>Цена</th><th>Benefit</th></tr></thead>
-              <tbody>
-                ${Object.entries(build.components || {})
-    .map(
-      ([type, comp]) => `
-                  <tr>
-                    <td>${type}</td>
-                    <td>${comp.name || "—"}</td>
-                    <td>${window.app.formatPrice(comp.price)}</td>
-                    <td>${comp.benefit ? comp.benefit.toFixed(2) : "—"}</td>
-                  </tr>
-                `
-    )
-    .join("")}
+            <h3 style="margin-top: 1rem;">Комплектующие:</h3>
+            <div class="table-wrap" style="margin-top: 0.5rem;">
+              <table class="data-table">
+                <thead><tr><th>Тип</th><th>Название</th><th>Цена</th><th>Benefit</th></tr></thead>
+                <tbody>
+                  ${Object.entries(build.components || {})
+                    .map(
+                      ([type, comp]) => `
+                      <tr>
+                        <td>${type}</td>
+                        <td>${comp.name || "—"}</td>
+                        <td class="price">${window.app.formatPrice(comp.price)}</td>
+                        <td>${comp.benefit ? comp.benefit.toFixed(2) : "—"}</td>
+                      </tr>
+                    `
+                    )
+                    .join("")
+                }
               </tbody>
             </table>
+            </div>
             <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
-              <button class="btn btn-secondary" onclick="loadBuilds()">Назад</button>
               <button class="btn btn-success" onclick="exportBuild(${build.id})">Экспорт JSON</button>
-              <button class="btn btn-danger" onclick="deleteBuild(${build.id})">Удалить</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteBuild(${build.id})">Удалить</button>
             </div>
           </div>
         `;
       } catch (e) {
-        window.app.showAlert(container, `Ошибка загрузки сборки: ${e.message}`);
+        const msg = e.message || String(e) || "Неизвестная ошибка";
+        window.app.showAlert(container, `Ошибка загрузки сборки: ${msg}`);
       }
     };
 
@@ -136,7 +155,8 @@ export const builds = {
         await api.deleteBuild(id);
         loadBuilds();
       } catch (e) {
-        window.app.showAlert(container, `Ошибка удаления: ${e.message}`);
+        const msg = e.message || String(e) || "Неизвестная ошибка";
+        window.app.showAlert(container, `Ошибка удаления: ${msg}`);
       }
     };
 
@@ -151,7 +171,8 @@ export const builds = {
         a.click();
         URL.revokeObjectURL(url);
       } catch (e) {
-        window.app.showAlert(container, `Ошибка экспорта: ${e.message}`);
+        const msg = e.message || String(e) || "Неизвестная ошибка";
+        window.app.showAlert(container, `Ошибка экспорта: ${msg}`);
       }
     };
 
