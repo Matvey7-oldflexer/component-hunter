@@ -3,9 +3,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.core.database import get_db
-from dnsight.core.models import ProductType, Product
-from dnsight.calculators.benefit import update_benefit_for_product
+from component_hunter.core.database import get_db
+from component_hunter.core.models import ProductType, Product
+from component_hunter.calculators.benefit import update_benefit_for_product
 
 def recalc_benefit_for_types(type_names: list):
     db = get_db()

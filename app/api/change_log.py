@@ -6,8 +6,8 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from dnsight.core.database import SessionLocal
-from dnsight.core.models import ChangeLog
+from component_hunter.core.database import SessionLocal
+from component_hunter.core.models import ChangeLog
 
 router = APIRouter()
 

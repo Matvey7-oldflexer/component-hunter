@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/components/cpu.py
+Тесты для component_hunter/components/cpu.py
 """
 
 import sys
@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.components.cpu import CPUComponent
+from component_hunter.components.cpu import CPUComponent
 
 
 class TestCPUComponent:
@@ -27,11 +27,11 @@ class TestCPUComponent:
 
     def test_cpu_component_init(self):
         """Инициализация CPUComponent."""
-        with patch("dnsight.components.cpu.Product") as mock_product_class:
+        with patch("component_hunter.components.cpu.Product") as mock_product_class:
             mock_product_class.query.filter_by.return_value.first.return_value = (
                 self.mock_product
             )
-            with patch("dnsight.components.cpu.AttributeValue") as mock_attr_value:
+            with patch("component_hunter.components.cpu.AttributeValue") as mock_attr_value:
                 mock_attr_value.query.filter_by.return_value.all.return_value = []
                 component = CPUComponent(self.db, self.model_id, self.name)
                 assert component.model_id == self.model_id
@@ -39,14 +39,14 @@ class TestCPUComponent:
 
     def test_get_score(self):
         """Возвращает скор процессора."""
-        with patch("dnsight.components.cpu.get_last_score", return_value=90.0):
+        with patch("component_hunter.components.cpu.get_last_score", return_value=90.0):
             component = CPUComponent(self.db, self.model_id, self.name)
             score = component.get_score()
             assert score == 90.0
 
     def test_get_benefit(self):
         """Возвращает benefit процессора."""
-        with patch("dnsight.components.cpu.get_last_benefit", return_value=0.85):
+        with patch("component_hunter.components.cpu.get_last_benefit", return_value=0.85):
             component = CPUComponent(
                 self.db, self.model_id, self.name, product=self.mock_product
             )

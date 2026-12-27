@@ -1,4 +1,4 @@
-# PROJECT_VISION.md — Идеология и методология проекта Component Hunter (DNSight)
+# PROJECT_VISION.md — Идеология и методология проекта Component Hunter (component_hunter)
 
 ## 1. Проблема
 
@@ -8,7 +8,7 @@
 
 ## 2. Решение
 
-Проект Component Hunter (DNSight) автоматизирует методику подбора комплектующих ПК, которую автор использовал вручную:
+Проект Component Hunter (component_hunter) автоматизирует методику подбора комплектующих ПК, которую автор использовал вручную:
 
 - **Цены** — актуальные цены с DNS-Shop (парсинг).
 - **Баллы (Score)** — производительность из PassMark (для CPU/GPU) и расчётные скоры по формулам (для Motherboard, RAM, PSU, Storage, Case, Cooler).

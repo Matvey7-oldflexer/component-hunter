@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/config/colors.py
+Тесты для component_hunter/config/colors.py
 """
 
 import sys
@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.config.colors import (
+from component_hunter.config.colors import (
     COLOR_ACCENT_ERROR,
     COLOR_ACCENT_PRIMARY,
     COLOR_ACCENT_PRIMARY_DIM,

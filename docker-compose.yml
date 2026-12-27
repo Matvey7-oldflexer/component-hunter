@@ -5,16 +5,16 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: dnsight-backend
+    container_name: component_hunter-backend
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=sqlite:////data/dnsight.db
+      - DATABASE_URL=sqlite:////data/component_hunter.db
       - ALLOWED_ORIGINS=*
     volumes:
-      - dnsight_data:/data
-      - dnsight_logs:/logs
-      - dnsight_backups:/backups
+      - component_hunter_data:/data
+      - component_hunter_logs:/logs
+      - component_hunter_backups:/backups
     depends_on:
       - frontend
 
@@ -22,13 +22,13 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: dnsight-frontend
+    container_name: component_hunter-frontend
     ports:
       - "80:80"
     depends_on:
       - backend
 
 volumes:
-  dnsight_data:
-  dnsight_logs:
-  dnsight_backups:
+  component_hunter_data:
+  component_hunter_logs:
+  component_hunter_backups:

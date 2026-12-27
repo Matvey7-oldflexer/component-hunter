@@ -25,7 +25,7 @@ Spec-Driven Development — это не просто новый инструме
 
 ## 📋 Примеры спецификаций из проекта
 
-В проекте Component Hunter (DNSight) спецификации хранятся в `docs/spec_*.md` и соответствуют задачам из `docs/WBS.md` / `docs/ROADMAP.md`.
+В проекте Component Hunter (component_hunter) спецификации хранятся в `docs/spec_*.md` и соответствуют задачам из `docs/WBS.md` / `docs/ROADMAP.md`.
 
 ### Пример 1: Тесты для build_assistant.py (задача 4.1)
 **Файл:** `docs/spec_4.1_tests_build_assistant.md`

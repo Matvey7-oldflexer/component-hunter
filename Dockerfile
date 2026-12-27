@@ -39,7 +39,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Копирование кода приложения
-COPY dnsight/ ./dnsight/
+COPY component_hunter/ ./component_hunter/
 COPY app/ ./app/
 COPY migrations/ ./migrations/
 COPY alembic.ini ./
@@ -49,7 +49,7 @@ COPY .env.example ./
 RUN mkdir -p logs backups
 
 # Переменные окружения
-ENV DATABASE_URL=sqlite:////data/dnsight.db
+ENV DATABASE_URL=sqlite:////data/component_hunter.db
 ENV ALLOWED_ORIGINS="*"
 ENV PYTHONUNBUFFERED=1
 

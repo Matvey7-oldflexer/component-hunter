@@ -12,16 +12,16 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from sqlalchemy import text
 
-from dnsight.core.database import SessionLocal, init_db
-from dnsight.core.models import (
+from component_hunter.core.database import SessionLocal, init_db
+from component_hunter.core.models import (
     AttributeValue,
     BenefitHistory,
     ModelScore,
     PriceHistory,
     Product,
 )
-from dnsight.services.component_service import ComponentService
-from dnsight.workers.saver import save_product_and_attributes
+from component_hunter.services.component_service import ComponentService
+from component_hunter.workers.saver import save_product_and_attributes
 
 
 class TestParserToServiceFlow:
@@ -236,7 +236,7 @@ class TestIntegrationCpuGpu:
 
     def test_save_cpu_with_passmark_score(self):
         """CPU с PassMark скором сохраняется и доступен через сервис."""
-        from dnsight.core.models import Attribute, AttributeValue, Model, ModelScore, PriceHistory, Product, ProductType
+        from component_hunter.core.models import Attribute, AttributeValue, Model, ModelScore, PriceHistory, Product, ProductType
 
         cpu_type = self.db.query(ProductType).filter_by(name="CPU").first()
         if not cpu_type:
@@ -286,7 +286,7 @@ class TestIntegrationCpuGpu:
 
     def test_save_gpu_with_passmark_score(self):
         """GPU с PassMark скором сохраняется и доступен через сервис."""
-        from dnsight.core.models import Attribute, AttributeValue, Model, ModelScore, PriceHistory, Product, ProductType
+        from component_hunter.core.models import Attribute, AttributeValue, Model, ModelScore, PriceHistory, Product, ProductType
 
         gpu_type = self.db.query(ProductType).filter_by(name="GPU").first()
         if not gpu_type:
@@ -375,8 +375,8 @@ class TestIntegrationRecalcFlow:
 
     def test_recalc_updates_benefit(self):
         """После recalc Benefit пересчитывается для всех продуктов модели."""
-        from dnsight.core.models import Attribute, AttributeValue, Model, ModelScore, PriceHistory, Product, ProductType
-        from dnsight.workers.recalc import recalculate_scores
+        from component_hunter.core.models import Attribute, AttributeValue, Model, ModelScore, PriceHistory, Product, ProductType
+        from component_hunter.workers.recalc import recalculate_scores
 
         mb_type = self.db.query(ProductType).filter_by(name="Motherboard").first()
         if not mb_type:

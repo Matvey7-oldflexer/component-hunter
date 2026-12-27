@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/parsers/dns.py (части, не требующие браузера).
+Тесты для component_hunter/parsers/dns.py (части, не требующие браузера).
 """
 
 import sys
@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.parsers.dns import DNSParser
+from component_hunter.parsers.dns import DNSParser
 
 
 class TestDnsParserInit:
@@ -49,14 +49,14 @@ class TestDnsParserInit:
     def test_parse_product_details_driver_none(self):
         """parse_product_details возвращает пустой dict если драйвер None."""
         parser = DNSParser()
-        with patch("dnsight.parsers.dns.is_chrome_installed", return_value=False):
+        with patch("component_hunter.parsers.dns.is_chrome_installed", return_value=False):
             result = parser.parse_product_details("https://www.dns-shop.ru/product/123")
             assert result == {}
 
     def test_ensure_driver_no_chrome(self):
         """ensure_driver возвращает None если Chrome не установлен."""
         parser = DNSParser()
-        with patch("dnsight.parsers.dns.is_chrome_installed", return_value=False):
+        with patch("component_hunter.parsers.dns.is_chrome_installed", return_value=False):
             result = parser.ensure_driver()
             assert result is None
             assert parser.driver is None

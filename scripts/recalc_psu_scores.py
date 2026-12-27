@@ -4,10 +4,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.core.database import get_db
-from dnsight.core.models import ProductType, Product, Model, ModelScore, AttributeValue
-from dnsight.workers.saver import calculate_psu_score
-from dnsight.config.attributes import ATTR_MODEL
+from component_hunter.core.database import get_db
+from component_hunter.core.models import ProductType, Product, Model, ModelScore, AttributeValue
+from component_hunter.workers.saver import calculate_psu_score
+from component_hunter.config.attributes import ATTR_MODEL
 
 
 def recalc_psu_scores():

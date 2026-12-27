@@ -1,5 +1,5 @@
 """
-Tests for dnsight/services/component_service.py
+Tests for component_hunter/services/component_service.py
 """
 
 import sys
@@ -12,9 +12,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from dnsight.config.settings import ComponentType
-from dnsight.core.database import Base
-from dnsight.core.models import (
+from component_hunter.config.settings import ComponentType
+from component_hunter.core.database import Base
+from component_hunter.core.models import (
     Attribute,
     AttributeValue,
     Model,
@@ -23,7 +23,7 @@ from dnsight.core.models import (
     Product,
     ProductType,
 )
-from dnsight.services.component_service import ComponentService
+from component_hunter.services.component_service import ComponentService
 
 
 class TestComponentService:

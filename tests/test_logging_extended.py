@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/core/logging.py
+Тесты для component_hunter/core/logging.py
 """
 
 import logging
@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.core.logging import get_logger, setup_logging
+from component_hunter.core.logging import get_logger, setup_logging
 
 
 def _close_logger_handlers(logger):

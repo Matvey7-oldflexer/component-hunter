@@ -2,14 +2,14 @@ import time
 import logging
 import asyncio
 import os
-from dnsight.core.database import init_db, get_db, get_setting_json
-from dnsight.parsers.dns import DNSParser
-from dnsight.workers.saver import save_product_and_attributes
-from dnsight.config.settings import DNS_CATEGORIES, CATEGORY_MAPPING as CATEGORY_TO_TYPE, ITEM_SLEEP_DELAY
-from dnsight.core.logging import setup_logging
+from component_hunter.core.database import init_db, get_db, get_setting_json
+from component_hunter.parsers.dns import DNSParser
+from component_hunter.workers.saver import save_product_and_attributes
+from component_hunter.config.settings import DNS_CATEGORIES, CATEGORY_MAPPING as CATEGORY_TO_TYPE, ITEM_SLEEP_DELAY
+from component_hunter.core.logging import setup_logging
 
 # Импорт функций бэкапа
-from dnsight.core.backup import create_backup, safe_create_backup
+from component_hunter.core.backup import create_backup, safe_create_backup
 
 os.makedirs("logs", exist_ok=True)
 setup_logging(level=logging.INFO, log_file="logs/parser.log", mode='a')
@@ -38,7 +38,7 @@ def parse_and_save_category(parser, db, category_key: str, max_pages: int = 1, m
     logger.info(f"Категория {category_key} завершена.\n")
 
 def main():
-    logger.info("Запуск парсера DNSight")
+    logger.info("Запуск парсера component_hunter")
     init_db()
     db = get_db()
 

@@ -12,14 +12,14 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
 
-from dnsight.core.backup import (
+from component_hunter.core.backup import (
     check_db_integrity,
     create_backup,
     get_existing_backups,
     rotate_backups,
     safe_create_backup,
 )
-from dnsight.core.database import (
+from component_hunter.core.database import (
     Base,
     get_setting,
     get_setting_json,
@@ -138,7 +138,7 @@ class TestGetExistingBackups:
         with tempfile.TemporaryDirectory() as tmpdir:
             backup_dir = Path(tmpdir) / "backups"
             backup_dir.mkdir()
-            with patch("dnsight.core.backup.BACKUP_DIR", backup_dir):
+            with patch("component_hunter.core.backup.BACKUP_DIR", backup_dir):
                 backups = get_existing_backups()
                 assert backups == []
 
@@ -149,19 +149,19 @@ class TestGetExistingBackups:
             backup_dir.mkdir()
 
             names = [
-                "dnsight_20260101_100000_000000.db",
-                "dnsight_20260102_100000_000000.db",
-                "dnsight_20260103_100000_000000.db",
+                "component_hunter_20260101_100000_000000.db",
+                "component_hunter_20260102_100000_000000.db",
+                "component_hunter_20260103_100000_000000.db",
             ]
             for name in names:
                 (backup_dir / name).touch()
 
-            with patch("dnsight.core.backup.BACKUP_DIR", backup_dir):
+            with patch("component_hunter.core.backup.BACKUP_DIR", backup_dir):
                 backups = get_existing_backups()
                 assert len(backups) == 3
-                assert backups[0].name == "dnsight_20260103_100000_000000.db"
-                assert backups[1].name == "dnsight_20260102_100000_000000.db"
-                assert backups[2].name == "dnsight_20260101_100000_000000.db"
+                assert backups[0].name == "component_hunter_20260103_100000_000000.db"
+                assert backups[1].name == "component_hunter_20260102_100000_000000.db"
+                assert backups[2].name == "component_hunter_20260101_100000_000000.db"
 
 
 class TestRotateBackups:
@@ -173,23 +173,23 @@ class TestRotateBackups:
             backup_dir = Path(tmpdir) / "backups"
             backup_dir.mkdir()
 
-            names = [f"dnsight_2026010{i}_100000_000000.db" for i in range(1, 6)]
+            names = [f"component_hunter_2026010{i}_100000_000000.db" for i in range(1, 6)]
             for name in names:
                 (backup_dir / name).touch()
 
             with (
-                patch("dnsight.core.backup.BACKUP_DIR", backup_dir),
-                patch("dnsight.core.backup.MAX_BACKUPS", 3),
+                patch("component_hunter.core.backup.BACKUP_DIR", backup_dir),
+                patch("component_hunter.core.backup.MAX_BACKUPS", 3),
             ):
                 rotate_backups()
 
-                remaining = list(backup_dir.glob("dnsight_*.db"))
+                remaining = list(backup_dir.glob("component_hunter_*.db"))
                 assert len(remaining) == 3
                 remaining_names = sorted([b.name for b in remaining])
                 assert remaining_names == [
-                    "dnsight_20260103_100000_000000.db",
-                    "dnsight_20260104_100000_000000.db",
-                    "dnsight_20260105_100000_000000.db",
+                    "component_hunter_20260103_100000_000000.db",
+                    "component_hunter_20260104_100000_000000.db",
+                    "component_hunter_20260105_100000_000000.db",
                 ]
 
 
@@ -212,13 +212,13 @@ class TestCreateBackup:
             conn.close()
 
             with (
-                patch("dnsight.core.backup.DB_PATH", db_path),
-                patch("dnsight.core.backup.BACKUP_DIR", backup_dir),
+                patch("component_hunter.core.backup.DB_PATH", db_path),
+                patch("component_hunter.core.backup.BACKUP_DIR", backup_dir),
             ):
                 success = create_backup()
                 assert success is True
 
-                backups = list(backup_dir.glob("dnsight_*.db"))
+                backups = list(backup_dir.glob("component_hunter_*.db"))
                 assert len(backups) == 1
 
     def test_create_backup_db_not_exists(self):
@@ -229,8 +229,8 @@ class TestCreateBackup:
             db_path = Path(tmpdir) / "nonexistent.db"
 
             with (
-                patch("dnsight.core.backup.DB_PATH", db_path),
-                patch("dnsight.core.backup.BACKUP_DIR", backup_dir),
+                patch("component_hunter.core.backup.DB_PATH", db_path),
+                patch("component_hunter.core.backup.BACKUP_DIR", backup_dir),
             ):
                 success = create_backup()
                 assert success is False
@@ -260,8 +260,8 @@ class TestSafeCreateBackup:
                 callback_calls.append(msg)
 
             with (
-                patch("dnsight.core.backup.DB_PATH", db_path),
-                patch("dnsight.core.backup.BACKUP_DIR", backup_dir),
+                patch("component_hunter.core.backup.DB_PATH", db_path),
+                patch("component_hunter.core.backup.BACKUP_DIR", backup_dir),
             ):
                 success = safe_create_backup(text_callback=callback)
                 assert success is True
@@ -281,8 +281,8 @@ class TestSafeCreateBackup:
                 callback_calls.append(msg)
 
             with (
-                patch("dnsight.core.backup.DB_PATH", db_path),
-                patch("dnsight.core.backup.BACKUP_DIR", backup_dir),
+                patch("component_hunter.core.backup.DB_PATH", db_path),
+                patch("component_hunter.core.backup.BACKUP_DIR", backup_dir),
             ):
                 success = safe_create_backup(text_callback=callback)
                 assert success is False

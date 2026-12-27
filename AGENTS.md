@@ -1,4 +1,4 @@
-# AGENTS.md — DNSight / Component Hunter
+# AGENTS.md — component_hunter / Component Hunter
 
 Краткое описание структуры проекта, точек входа и правил разработки для быстрого онбординга.
 
@@ -6,7 +6,7 @@
 
 ```
 hermes-agent-work/
-├── dnsight/                 # Основной пакет (бизнес-логика, без Streamlit)
+├── component_hunter/                 # Основной пакет (бизнес-логика, без Streamlit)
 │   ├── __init__.py
 │   ├── config/              # Конфигурация (settings.py, attributes.py, colors.py)
 │   │   ├── settings.py      # ComponentType enum, константы, загрузка .env
@@ -67,30 +67,30 @@ hermes-agent-work/
 |---------|------------|
 | `streamlit run app.py` | Запуск веб-дашборда (порт 8501) |
 | `python run_parser.py` | Парсинг DNS-Shop (все категории) |
-| `python -m dnsight.workers.update_passmark` | Обновление скоров PassMark (CPU/GPU) |
-| `python -m dnsight.workers.recalc` | Пересчёт скоров и benefit по формулам |
+| `python -m component_hunter.workers.update_passmark` | Обновление скоров PassMark (CPU/GPU) |
+| `python -m component_hunter.workers.recalc` | Пересчёт скоров и benefit по формулам |
 | `python scripts/backup_db.py` | Бэкап БД с integrity check и ротацией |
 | `pytest tests/` | Запуск всех тестов |
 
 ## 3. Ключевые абстракции
 
-### ComponentType (dnsight/config/settings.py)
+### ComponentType (component_hunter/config/settings.py)
 Enum со значениями: `CPU`, `GPU`, `RAM`, `PSU`, `CASE`, `COOLER`, `STORAGE`, `MOTHERBOARD`.
 
-### COMPONENT_REGISTRY (dnsight/components/__init__.py)
+### COMPONENT_REGISTRY (component_hunter/components/__init__.py)
 Единый реестр `ComponentType → класс компонента`. Новые типы добавляются только здесь — не нужно править 5+ файлов.
 
-### BaseComponent (dnsight/components/base.py)
+### BaseComponent (component_hunter/components/base.py)
 Абстрактный базовый класс. Все компоненты наследуются от него. Интерфейс: `get_score()`, `get_benefit()`, `get_socket()`, `get_pcie_version()`.
 
-### ComponentService (dnsight/services/component_service.py)
+### ComponentService (component_hunter/services/component_service.py)
 Единая точка доступа к данным компонентов:
 - `get_components(type_name)` — получить все компоненты типа (через COMPONENT_REGISTRY)
 - `get_product_component(product)` — создать компонент для продукта по его типу
 - `get_all_components_with_products(type_name)` — получить (product, component) пары
 - `get_cpu_components()` ... `get_cooler_components()` — обратная совместимость (обёртки над `get_components`)
 
-### Модели БД (dnsight/core/models.py)
+### Модели БД (component_hunter/core/models.py)
 - `ProductType` — тип продукта (CPU, GPU, ...)
 - `Model` — модель компонента (Ryzen 5 5600, RTX 3060, ...)
 - `ModelScore` — скор производительности (PassMark или расчётный)
@@ -100,13 +100,13 @@ Enum со значениями: `CPU`, `GPU`, `RAM`, `PSU`, `CASE`, `COOLER`, `S
 
 ## 4. Правила разработки
 
-1. **Никаких импортов streamlit/pandas в `dnsight/`** — бизнес-логика должна быть независима от UI. UI-слой живёт в `dashboard/`.
-2. **Новые типы компонентов** — добавлять только в `COMPONENT_REGISTRY` (`dnsight/components/__init__.py`), не править `component_service.py` вручную.
+1. **Никаких импортов streamlit/pandas в `component_hunter/`** — бизнес-логика должна быть независима от UI. UI-слой живёт в `dashboard/`.
+2. **Новые типы компонентов** — добавлять только в `COMPONENT_REGISTRY` (`component_hunter/components/__init__.py`), не править `component_service.py` вручную.
 3. **Исключения** — не использовать `except Exception: pass` без логирования. Критичные ошибки логируются с `traceback.format_exc()`.
-4. **Сессии БД** — использовать `SessionLocal` из `dnsight.core.database`, закрывать сессии после использования.
+4. **Сессии БД** — использовать `SessionLocal` из `component_hunter.core.database`, закрывать сессии после использования.
 5. **Тесты** — `pytest tests/`, все должны проходить. Новый функционал — с тестами.
 6. **Миграции** — Alembic, `migrations/versions/`. При изменении моделей создавать новую миграцию.
-7. **Логирование** — через `dnsight.core.logging.get_logger(name, log_file, mode="a")`, append-режим.
+7. **Логирование** — через `component_hunter.core.logging.get_logger(name, log_file, mode="a")`, append-режим.
 
 ## 5. Текущий фокус (технический долг T.11–T.16)
 

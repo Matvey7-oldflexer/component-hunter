@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/parsers/passmark.py (части, требующие моки браузера).
+Тесты для component_hunter/parsers/passmark.py (части, требующие моки браузера).
 Покрывают успешную инициализацию драйвера, поиск CPU/GPU, кэширование драйвера.
 """
 
@@ -9,7 +9,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.parsers.passmark import PassMarkParser
+from component_hunter.parsers.passmark import PassMarkParser
 
 
 class TestEnsureDriverSuccess:
@@ -21,11 +21,11 @@ class TestEnsureDriverSuccess:
         mock_driver = MagicMock()
 
         with (
-            patch("dnsight.parsers.passmark.is_chrome_installed", return_value=True),
-            patch("dnsight.parsers.passmark.detect_chrome_version", return_value=120),
-            patch("dnsight.parsers.passmark.uc") as mock_uc,
-            patch("dnsight.parsers.passmark.WebDriverWait") as mock_wait,
-            patch("dnsight.parsers.passmark.logger") as mock_logger,
+            patch("component_hunter.parsers.passmark.is_chrome_installed", return_value=True),
+            patch("component_hunter.parsers.passmark.detect_chrome_version", return_value=120),
+            patch("component_hunter.parsers.passmark.uc") as mock_uc,
+            patch("component_hunter.parsers.passmark.WebDriverWait") as mock_wait,
+            patch("component_hunter.parsers.passmark.logger") as mock_logger,
         ):
             mock_uc.Chrome.return_value = mock_driver
             mock_wait.return_value.until.return_value = MagicMock()
@@ -43,7 +43,7 @@ class TestEnsureDriverSuccess:
         mock_driver = MagicMock()
         parser.driver = mock_driver
 
-        with patch("dnsight.parsers.passmark.is_chrome_installed") as mock_is_chrome:
+        with patch("component_hunter.parsers.passmark.is_chrome_installed") as mock_is_chrome:
             result = parser.ensure_driver()
 
             assert result is mock_driver
@@ -59,7 +59,7 @@ class TestGetDriverCached:
         mock_driver = MagicMock()
         parser.driver = mock_driver
 
-        with patch("dnsight.parsers.passmark.is_chrome_installed") as mock_is_chrome:
+        with patch("component_hunter.parsers.passmark.is_chrome_installed") as mock_is_chrome:
             result = parser._get_driver()
 
             assert result is mock_driver
@@ -87,9 +87,9 @@ class TestSearchCpuExactMatch:
         ]
         mock_wait = MagicMock()
         mock_wait.return_value.until.side_effect = [mock_search_input, mock_table_row]
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.time.sleep"), \
-             patch("dnsight.parsers.passmark.BeautifulSoup") as mock_bs:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.time.sleep"), \
+             patch("component_hunter.parsers.passmark.BeautifulSoup") as mock_bs:
             mock_soup = MagicMock()
             mock_bs.return_value = mock_soup
             mock_soup.select.return_value = [mock_table_row]
@@ -114,9 +114,9 @@ class TestSearchCpuExactMatch:
         ]
         mock_wait = MagicMock()
         mock_wait.return_value.until.side_effect = [mock_search_input, mock_table_row]
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.time.sleep"), \
-             patch("dnsight.parsers.passmark.BeautifulSoup") as mock_bs:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.time.sleep"), \
+             patch("component_hunter.parsers.passmark.BeautifulSoup") as mock_bs:
             mock_soup = MagicMock()
             mock_bs.return_value = mock_soup
             mock_soup.select.return_value = [mock_table_row]
@@ -132,9 +132,9 @@ class TestSearchCpuExactMatch:
         mock_search_input = MagicMock()
         mock_wait = MagicMock()
         mock_wait.until.side_effect = [mock_search_input, Exception("timeout")]
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.time.sleep"), \
-             patch("dnsight.parsers.passmark.logger") as mock_logger:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.time.sleep"), \
+             patch("component_hunter.parsers.passmark.logger") as mock_logger:
             result = parser._search_cpu("Nonexistent CPU")
             assert result is None
             mock_logger.warning.assert_called()
@@ -153,9 +153,9 @@ class TestSearchCpuExactMatch:
         mock_table_row.find_all.return_value = [MagicMock() for _ in range(5)]
         mock_wait = MagicMock()
         mock_wait.return_value.until.side_effect = [mock_search_input, mock_table_row]
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.time.sleep"), \
-             patch("dnsight.parsers.passmark.BeautifulSoup") as mock_bs:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.time.sleep"), \
+             patch("component_hunter.parsers.passmark.BeautifulSoup") as mock_bs:
             mock_soup = MagicMock()
             mock_bs.return_value = mock_soup
             mock_soup.select.return_value = [mock_table_row]
@@ -176,9 +176,9 @@ class TestSearchCpuExactMatch:
         mock_table_row.find_all.return_value = [MagicMock(), mock_name_cell]
         mock_wait = MagicMock()
         mock_wait.return_value.until.side_effect = [mock_search_input, mock_table_row]
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.time.sleep"), \
-             patch("dnsight.parsers.passmark.BeautifulSoup") as mock_bs:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.time.sleep"), \
+             patch("component_hunter.parsers.passmark.BeautifulSoup") as mock_bs:
             mock_soup = MagicMock()
             mock_bs.return_value = mock_soup
             mock_soup.select.return_value = [mock_table_row]
@@ -203,9 +203,9 @@ class TestSearchCpuExactMatch:
         ]
         mock_wait = MagicMock()
         mock_wait.return_value.until.side_effect = [mock_search_input, mock_table_row]
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.time.sleep"), \
-             patch("dnsight.parsers.passmark.BeautifulSoup") as mock_bs:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.time.sleep"), \
+             patch("component_hunter.parsers.passmark.BeautifulSoup") as mock_bs:
             mock_soup = MagicMock()
             mock_bs.return_value = mock_soup
             mock_soup.select.return_value = [mock_table_row]
@@ -232,9 +232,9 @@ class TestSearchGpuExactMatch:
         mock_table_row.find_all.return_value = [MagicMock(), mock_name_cell, mock_score_cell]
         mock_wait = MagicMock()
         mock_wait.return_value.until.side_effect = [mock_search_input, mock_table_row]
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.time.sleep"), \
-             patch("dnsight.parsers.passmark.BeautifulSoup") as mock_bs:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.time.sleep"), \
+             patch("component_hunter.parsers.passmark.BeautifulSoup") as mock_bs:
             mock_soup = MagicMock()
             mock_bs.return_value = mock_soup
             mock_soup.select.return_value = [mock_table_row]
@@ -257,9 +257,9 @@ class TestSearchGpuExactMatch:
         mock_table_row.find_all.return_value = [MagicMock(), mock_name_cell, mock_score_cell]
         mock_wait = MagicMock()
         mock_wait.return_value.until.side_effect = [mock_search_input, mock_table_row]
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.time.sleep"), \
-             patch("dnsight.parsers.passmark.BeautifulSoup") as mock_bs:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.time.sleep"), \
+             patch("component_hunter.parsers.passmark.BeautifulSoup") as mock_bs:
             mock_soup = MagicMock()
             mock_bs.return_value = mock_soup
             mock_soup.select.return_value = [mock_table_row]
@@ -275,9 +275,9 @@ class TestSearchGpuExactMatch:
         mock_search_input = MagicMock()
         mock_wait = MagicMock()
         mock_wait.until.side_effect = [mock_search_input, Exception("timeout")]
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.time.sleep"), \
-             patch("dnsight.parsers.passmark.logger") as mock_logger:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.time.sleep"), \
+             patch("component_hunter.parsers.passmark.logger") as mock_logger:
             result = parser._search_gpu("Nonexistent GPU")
             assert result is None
             mock_logger.warning.assert_called()
@@ -296,9 +296,9 @@ class TestSearchGpuExactMatch:
         mock_table_row.find_all.return_value = [MagicMock(), mock_name_cell]
         mock_wait = MagicMock()
         mock_wait.return_value.until.side_effect = [mock_search_input, mock_table_row]
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.time.sleep"), \
-             patch("dnsight.parsers.passmark.BeautifulSoup") as mock_bs:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.time.sleep"), \
+             patch("component_hunter.parsers.passmark.BeautifulSoup") as mock_bs:
             mock_soup = MagicMock()
             mock_bs.return_value = mock_soup
             mock_soup.select.return_value = [mock_table_row]
@@ -317,8 +317,8 @@ class TestSearchCpuEdgeCases:
         mock_driver.page_source = "<html></html>"
         mock_wait = MagicMock()
         mock_wait.until.side_effect = Exception("search input not found")
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.logger") as mock_logger:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.logger") as mock_logger:
             result = parser._search_cpu("Intel Core i5")
             assert result is None
             mock_logger.warning.assert_called()
@@ -332,10 +332,10 @@ class TestSearchCpuEdgeCases:
         mock_search_input = MagicMock()
         mock_wait = MagicMock()
         mock_wait.until.side_effect = [mock_search_input, MagicMock()]
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.time.sleep"), \
-             patch("dnsight.parsers.passmark.BeautifulSoup") as mock_bs, \
-             patch("dnsight.parsers.passmark.logger") as mock_logger:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.time.sleep"), \
+             patch("component_hunter.parsers.passmark.BeautifulSoup") as mock_bs, \
+             patch("component_hunter.parsers.passmark.logger") as mock_logger:
             mock_soup = MagicMock()
             mock_bs.return_value = mock_soup
             mock_soup.select.return_value = []
@@ -357,8 +357,8 @@ class TestSearchGpuEdgeCases:
         mock_driver.page_source = "<html></html>"
         mock_wait = MagicMock()
         mock_wait.until.side_effect = Exception("search input not found")
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.logger") as mock_logger:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.logger") as mock_logger:
             result = parser._search_gpu("NVIDIA RTX 3060")
             assert result is None
             mock_logger.warning.assert_called()
@@ -372,10 +372,10 @@ class TestSearchGpuEdgeCases:
         mock_search_input = MagicMock()
         mock_wait = MagicMock()
         mock_wait.until.side_effect = [mock_search_input, MagicMock()]
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.time.sleep"), \
-             patch("dnsight.parsers.passmark.BeautifulSoup") as mock_bs, \
-             patch("dnsight.parsers.passmark.logger") as mock_logger:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.time.sleep"), \
+             patch("component_hunter.parsers.passmark.BeautifulSoup") as mock_bs, \
+             patch("component_hunter.parsers.passmark.logger") as mock_logger:
             mock_soup = MagicMock()
             mock_bs.return_value = mock_soup
             mock_soup.select.return_value = []
@@ -397,10 +397,10 @@ class TestSearchGpuEdgeCases:
         mock_table_row.find_all.return_value = [MagicMock() for _ in range(3)]
         mock_wait = MagicMock()
         mock_wait.until.side_effect = [mock_search_input, mock_table_row]
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.time.sleep"), \
-             patch("dnsight.parsers.passmark.BeautifulSoup") as mock_bs, \
-             patch("dnsight.parsers.passmark.logger") as mock_logger:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.time.sleep"), \
+             patch("component_hunter.parsers.passmark.BeautifulSoup") as mock_bs, \
+             patch("component_hunter.parsers.passmark.logger") as mock_logger:
             mock_soup = MagicMock()
             mock_bs.return_value = mock_soup
             mock_soup.select.return_value = [mock_table_row]
@@ -424,9 +424,9 @@ class TestSearchGpuEdgeCases:
         mock_table_row.find_all.return_value = [MagicMock(), mock_name_cell, mock_score_cell]
         mock_wait = MagicMock()
         mock_wait.until.side_effect = [mock_search_input, mock_table_row]
-        with patch("dnsight.parsers.passmark.WebDriverWait", return_value=mock_wait), \
-             patch("dnsight.parsers.passmark.time.sleep"), \
-             patch("dnsight.parsers.passmark.BeautifulSoup") as mock_bs:
+        with patch("component_hunter.parsers.passmark.WebDriverWait", return_value=mock_wait), \
+             patch("component_hunter.parsers.passmark.time.sleep"), \
+             patch("component_hunter.parsers.passmark.BeautifulSoup") as mock_bs:
             mock_soup = MagicMock()
             mock_bs.return_value = mock_soup
             mock_soup.select.return_value = [mock_table_row]

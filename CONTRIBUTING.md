@@ -1,10 +1,10 @@
 # Руководство для контрибьюторов
 
-Спасибо за интерес к Component Hunter (DNSight)! Этот документ описывает, как развернуть проект, запустить тесты и внести изменения.
+Спасибо за интерес к Component Hunter (component_hunter)! Этот документ описывает, как развернуть проект, запустить тесты и внести изменения.
 
 ## Лицензия
 
-Проект распространяется под лицензией [Apache License 2.0](LICENSE). Отправляя pull request, вы соглашаетесь, что ваш вклад будет лицензирован на тех же условиях. Название «Component Hunter» / «DNSight» и логотип не лицензируются (см. раздел «Лицензия» в [README.md](README.md)).
+Проект распространяется под лицензией [Apache License 2.0](LICENSE). Отправляя pull request, вы соглашаетесь, что ваш вклад будет лицензирован на тех же условиях. Название «Component Hunter» / «component_hunter» и логотип не лицензируются (см. раздел «Лицензия» в [README.md](README.md)).
 
 ## Требования
 
@@ -15,8 +15,8 @@
 ## Развёртывание окружения
 
 ```bash
-git clone https://github.com/oldflexer/dnsight.git
-cd dnsight
+git clone https://github.com/oldflexer/component_hunter.git
+cd component_hunter
 
 python -m venv .venv
 # Windows:
@@ -31,7 +31,7 @@ cp .env.example .env   # при необходимости отредактир�
 Инициализация базы данных:
 
 ```bash
-python -c "from dnsight.core.database import init_db; init_db()"
+python -c "from component_hunter.core.database import init_db; init_db()"
 ```
 
 Запуск дашборда:
@@ -46,14 +46,14 @@ streamlit run app.py
 pytest tests/
 ```
 
-На данный момент: **766 тестов**, все должны проходить. Тесты используют временную БД и не должны оставлять данные в `dnsight.db` (см. `teardown_method` в тестах).
+На данный момент: **766 тестов**, все должны проходить. Тесты используют временную БД и не должны оставлять данные в `component_hunter.db` (см. `teardown_method` в тестах).
 
 Полезные флаги:
 
 ```bash
 pytest tests/ -v              # подробный вывод
 pytest tests/test_benefit.py  # один файл
-pytest --cov=dnsight          # с покрытием (pytest-cov)
+pytest --cov=component_hunter          # с покрытием (pytest-cov)
 ```
 
 ## Стиль кода
@@ -63,8 +63,8 @@ pytest --cov=dnsight          # с покрытием (pytest-cov)
 - **Именование:** `snake_case` для функций и переменных, `PascalCase` для классов, `UPPER_SNAKE_CASE` для констант.
 - **Импорты:** стандартная библиотека → сторонние пакеты → локальные модули.
 - **Форматирование:** 4 пробела, без табов; строки до ~120 символов.
-- **SQLAlchemy 2.0:** используйте `Session` из `dnsight.core.database`, не создавайте движки вручную.
-- **Конфигурация:** все настраиваемые значения — через `.env` и `dnsight/config/settings.py`, без «магических чисел» в коде.
+- **SQLAlchemy 2.0:** используйте `Session` из `component_hunter.core.database`, не создавайте движки вручную.
+- **Конфигурация:** все настраиваемые значения — через `.env` и `component_hunter/config/settings.py`, без «магических чисел» в коде.
 
 ## Процесс разработки (SDD)
 
@@ -101,7 +101,7 @@ docs: add BUG_AUDIT.md and mark 10.1 as completed
 ## Структура проекта (кратко)
 
 ```
-dnsight/            # основной пакет
+component_hunter/            # основной пакет
   config/           # настройки, константы, цвета
   core/             # БД, модели, логирование
   components/       # компоненты ПК (CPU, GPU, ...)
@@ -139,4 +139,4 @@ migrations/         # миграции Alembic
 
 ## Вопросы
 
-Открывайте issue в репозитории: https://github.com/oldflexer/dnsight/issues
+Открывайте issue в репозитории: https://github.com/oldflexer/component_hunter/issues
