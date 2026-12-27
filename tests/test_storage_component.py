@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/components/storage.py
+Тесты для component_hunter/components/storage.py
 """
 
 import sys
@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.components.storage import StorageComponent
+from component_hunter.components.storage import StorageComponent
 
 
 class TestStorageComponent:
@@ -38,11 +38,11 @@ class TestStorageComponent:
 
     def test_storage_component_init(self):
         """Инициализация StorageComponent."""
-        with patch("dnsight.components.storage.Product") as mock_product_class:
+        with patch("component_hunter.components.storage.Product") as mock_product_class:
             mock_product_class.query.filter_by.return_value.first.return_value = (
                 self.mock_product
             )
-            with patch("dnsight.components.storage.AttributeValue") as mock_attr_value:
+            with patch("component_hunter.components.storage.AttributeValue") as mock_attr_value:
                 mock_attr_value.query.filter_by.return_value.all.return_value = []
                 component = StorageComponent(self.db, self.model_id, self.name)
                 assert component.model_id == self.model_id
@@ -50,14 +50,14 @@ class TestStorageComponent:
 
     def test_get_score(self):
         """Возвращает скор накопителя."""
-        with patch("dnsight.components.storage.get_last_score", return_value=85.0):
+        with patch("component_hunter.components.storage.get_last_score", return_value=85.0):
             component = StorageComponent(self.db, self.model_id, self.name)
             score = component.get_score()
             assert score == 85.0
 
     def test_get_benefit(self):
         """Возвращает benefit накопителя."""
-        with patch("dnsight.components.storage.get_last_benefit", return_value=0.8):
+        with patch("component_hunter.components.storage.get_last_benefit", return_value=0.8):
             component = StorageComponent(self.db, self.model_id, self.name)
             benefit = component.get_benefit()
             assert benefit == 0.8

@@ -1,24 +1,24 @@
 # Аудит существующих багов и недочетов
 
-Этот документ содержит список известных проблем, выявленных в процессе разработки и тестирования проекта Component Hunter (DNSight).
+Этот документ содержит список известных проблем, выявленных в процессе разработки и тестирования проекта Component Hunter (component_hunter).
 
 ## Критические (исправлены)
 
 | # | Проблема | Место | Решение | Статус |
 |---|----------|-------|---------|--------|
-| C.1 | `AttributeError: 'NoneType' object has no attribute 'name'` в `get_build_summary()` | `dnsight/services/component_service.py:339` | Добавлена проверка `if av.attribute is not None` | ✅ Исправлено |
+| C.1 | `AttributeError: 'NoneType' object has no attribute 'name'` в `get_build_summary()` | `component_hunter/services/component_service.py:339` | Добавлена проверка `if av.attribute is not None` | ✅ Исправлено |
 | C.2 | `AttributeError: 'PSUComponent' object has no attribute 'product_id'` | `dashboard/pages/builds.py:129` | Заменено на `psu._product.id if psu._product else 0` | ✅ Исправлено |
-| C.3 | TDP видеокарты не учитывается в расчете системы | `dnsight/components/gpu.py` | Добавлен метод `get_tdp()`, delegating to `get_power()` | ✅ Исправлено |
+| C.3 | TDP видеокарты не учитывается в расчете системы | `component_hunter/components/gpu.py` | Добавлен метод `get_tdp()`, delegating to `get_power()` | ✅ Исправлено |
 | C.4 | Тестовые данные остаются в БД после прогона тестов | `tests/test_component_service.py` | `teardown_method` теперь явно удаляет тестовые данные | ✅ Исправлено |
-| C.5 | **Парсинг DNS/PassMark никогда не запускался**: `app.py`, `run_parser.py`, `update_passmark.py` проверяли `parser.driver is None` сразу после конструктора, но драйвер создаётся лениво в `_get_driver()` — проверка всегда была истинной, в логах «Не удалось инициализировать драйвер Chrome» (2026-12-06) | `app.py`, `run_parser.py`, `dnsight/workers/update_passmark.py`, `dnsight/parsers/dns.py`, `dnsight/parsers/passmark.py` | Добавлен публичный метод `ensure_driver()` в `DNSParser` и `PassMarkParser`; все точки входа используют его вместо прямой проверки `parser.driver` | ✅ Исправлено |
+| C.5 | **Парсинг DNS/PassMark никогда не запускался**: `app.py`, `run_parser.py`, `update_passmark.py` проверяли `parser.driver is None` сразу после конструктора, но драйвер создаётся лениво в `_get_driver()` — проверка всегда была истинной, в логах «Не удалось инициализировать драйвер Chrome» (2026-12-06) | `app.py`, `run_parser.py`, `component_hunter/workers/update_passmark.py`, `component_hunter/parsers/dns.py`, `component_hunter/parsers/passmark.py` | Добавлен публичный метод `ensure_driver()` в `DNSParser` и `PassMarkParser`; все точки входа используют его вместо прямой проверки `parser.driver` | ✅ Исправлено |
 
 ## Высокий приоритет
 
 | # | Проблема | Описание | Место | Статус |
 |---|----------|----------|-------|--------|
-| H.1 | Блокировка SQLite при параллельном запуске тестов на Windows | `database is locked` при последовательном открытии/закрытии соединений | `dnsight/core/database.py`, `tests/` | ✅ Исправлено: `timeout=30` в `connect_args` + `PRAGMA busy_timeout=30000` при каждом подключении |
-| H.2 | Отсутствие валидации входных данных в парсерах DNS | Некорректные цены, отсутствующие атрибуты могут вызвать сбой | `dnsight/parsers/dns.py` | 🟡 Частично: валидация цены (≥ 0, аномалия > 10 млн ₽ отклоняется), валидация `product_name`/`url` в `saver.py`; полная схема валидации атрибутов — в работе |
-| H.3 | Нет обработки случая, когда Chrome не установлен при запуске парсера | Парсер падал вместо graceful degradation | `dnsight/parsers/dns.py`, `passmark.py` | ✅ Исправлено: graceful degradation + `ensure_driver()`; понятное сообщение в UI вместо падения |
+| H.1 | Блокировка SQLite при параллельном запуске тестов на Windows | `database is locked` при последовательном открытии/закрытии соединений | `component_hunter/core/database.py`, `tests/` | ✅ Исправлено: `timeout=30` в `connect_args` + `PRAGMA busy_timeout=30000` при каждом подключении |
+| H.2 | Отсутствие валидации входных данных в парсерах DNS | Некорректные цены, отсутствующие атрибуты могут вызвать сбой | `component_hunter/parsers/dns.py` | 🟡 Частично: валидация цены (≥ 0, аномалия > 10 млн ₽ отклоняется), валидация `product_name`/`url` в `saver.py`; полная схема валидации атрибутов — в работе |
+| H.3 | Нет обработки случая, когда Chrome не установлен при запуске парсера | Парсер падал вместо graceful degradation | `component_hunter/parsers/dns.py`, `passmark.py` | ✅ Исправлено: graceful degradation + `ensure_driver()`; понятное сообщение в UI вместо падения |
 
 ## Средний приоритет
 
@@ -32,9 +32,9 @@
 
 | # | Проблема | Описание | Место | Статус |
 |---|----------|----------|-------|--------|
-| L.1 | Нет темной/светлой темы в парсерах (CLI) | Парсеры выводят текст без форматирования | `dnsight/parsers/` | ⏭️ Планируется |
-| L.2 | Нет возможности экспорта логов | Сложно диагностировать проблемы удаленно | `dnsight/core/logging.py` | ⏭️ Планируется |
-| L.3 | Логи затирались при каждом запуске | `mode='w'` в `get_logger` для parser/passmark/dashboard → `logs/parser.log` и `logs/passmark.log` обнулялись | `dnsight/parsers/dns.py`, `dnsight/parsers/passmark.py`, `app.py` | ✅ Исправлено: режим `append` (`mode='a'`) |
+| L.1 | Нет темной/светлой темы в парсерах (CLI) | Парсеры выводят текст без форматирования | `component_hunter/parsers/` | ⏭️ Планируется |
+| L.2 | Нет возможности экспорта логов | Сложно диагностировать проблемы удаленно | `component_hunter/core/logging.py` | ⏭️ Планируется |
+| L.3 | Логи затирались при каждом запуске | `mode='w'` в `get_logger` для parser/passmark/dashboard → `logs/parser.log` и `logs/passmark.log` обнулялись | `component_hunter/parsers/dns.py`, `component_hunter/parsers/passmark.py`, `app.py` | ✅ Исправлено: режим `append` (`mode='a'`) |
 
 
 ## Исправлено в декабре 2026 (первая волна)

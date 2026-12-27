@@ -1,4 +1,4 @@
-# ROADMAP.md — Дорожная карта развития Component Hunter (DNSight)
+# ROADMAP.md — Дорожная карта развития Component Hunter (component_hunter)
 
 ## 🟢 Завершено
 

@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/components/ram.py
+Тесты для component_hunter/components/ram.py
 """
 
 import sys
@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.components.ram import RAMComponent
+from component_hunter.components.ram import RAMComponent
 
 
 class TestRAMComponent:
@@ -27,11 +27,11 @@ class TestRAMComponent:
 
     def test_ram_component_init(self):
         """Инициализация RAMComponent."""
-        with patch("dnsight.components.ram.Product") as mock_product_class:
+        with patch("component_hunter.components.ram.Product") as mock_product_class:
             mock_product_class.query.filter_by.return_value.first.return_value = (
                 self.mock_product
             )
-            with patch("dnsight.components.ram.AttributeValue") as mock_attr_value:
+            with patch("component_hunter.components.ram.AttributeValue") as mock_attr_value:
                 mock_attr_value.query.filter_by.return_value.all.return_value = []
                 component = RAMComponent(self.db, self.model_id, self.name)
                 assert component.model_id == self.model_id
@@ -39,14 +39,14 @@ class TestRAMComponent:
 
     def test_get_score(self):
         """Возвращает скор памяти."""
-        with patch("dnsight.components.ram.get_last_score", return_value=75.0):
+        with patch("component_hunter.components.ram.get_last_score", return_value=75.0):
             component = RAMComponent(self.db, self.model_id, self.name)
             score = component.get_score()
             assert score == 75.0
 
     def test_get_benefit(self):
         """Возвращает benefit памяти."""
-        with patch("dnsight.components.ram.get_last_benefit", return_value=0.6):
+        with patch("component_hunter.components.ram.get_last_benefit", return_value=0.6):
             component = RAMComponent(self.db, self.model_id, self.name)
             benefit = component.get_benefit()
             assert benefit == 0.6

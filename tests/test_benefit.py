@@ -1,5 +1,5 @@
 """
-Тесты для модуля расчёта Benefit (dnsight/calculators/benefit.py)
+Тесты для модуля расчёта Benefit (component_hunter/calculators/benefit.py)
 """
 
 import sys
@@ -9,9 +9,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from sqlalchemy import text
 
-from dnsight.calculators.benefit import calculate_benefit, update_benefit_for_product
-from dnsight.core.database import SessionLocal
-from dnsight.core.models import (
+from component_hunter.calculators.benefit import calculate_benefit, update_benefit_for_product
+from component_hunter.core.database import SessionLocal
+from component_hunter.core.models import (
     BenefitHistory,
     Model,
     ModelScore,

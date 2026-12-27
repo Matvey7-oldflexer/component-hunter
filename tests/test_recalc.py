@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/workers/recalc.py
+Тесты для component_hunter/workers/recalc.py
 """
 
 import sys
@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.workers.recalc import recalculate_scores
+from component_hunter.workers.recalc import recalculate_scores
 
 
 class TestRecalculateScores:
@@ -48,9 +48,9 @@ class TestRecalculateScores:
 
         with (
             patch(
-                "dnsight.workers.recalc.calculate_motherboard_score", return_value=85.0
+                "component_hunter.workers.recalc.calculate_motherboard_score", return_value=85.0
             ),
-            patch("dnsight.workers.recalc.update_benefit_for_product"),
+            patch("component_hunter.workers.recalc.update_benefit_for_product"),
         ):
             recalculate_scores(db=self.db)
 
@@ -109,9 +109,9 @@ class TestRecalculateScores:
 
         with (
             patch(
-                "dnsight.workers.recalc.calculate_motherboard_score", return_value=None
+                "component_hunter.workers.recalc.calculate_motherboard_score", return_value=None
             ),
-            patch("dnsight.workers.recalc.update_benefit_for_product"),
+            patch("component_hunter.workers.recalc.update_benefit_for_product"),
         ):
             recalculate_scores(db=self.db)
 
@@ -140,8 +140,8 @@ class TestRecalculateScores:
 
         with (
             patch(
-                "dnsight.workers.recalc.calculate_motherboard_score", return_value=85.0
+                "component_hunter.workers.recalc.calculate_motherboard_score", return_value=85.0
             ),
-            patch("dnsight.workers.recalc.update_benefit_for_product"),
+            patch("component_hunter.workers.recalc.update_benefit_for_product"),
         ):
             recalculate_scores(db=self.db)

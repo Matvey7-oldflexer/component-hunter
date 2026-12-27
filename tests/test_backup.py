@@ -60,17 +60,18 @@ class TestBackupSystem:
     def test_create_backup_basic(self):
         result = create_backup()
         assert result is True
-        backups = list(self.backup_dir.glob("dnsight_*.db"))
+        backups = list(self.backup_dir.glob("component_hunter_*.db"))
         assert len(backups) == 1
 
     def test_backup_filename_format(self):
         create_backup()
-        backups = list(self.backup_dir.glob("dnsight_*.db"))
+        backups = list(self.backup_dir.glob("component_hunter_*.db"))
         assert len(backups) == 1
         name = backups[0].stem
         parts = name.split("_")
         assert len(parts) >= 4
-        assert parts[0] == "dnsight"
+        assert parts[0] == "component"
+        assert parts[1] == "hunter"
         assert len(parts[1]) == 8
         assert len(parts[2]) == 6
         assert len(parts[3]) == 6
@@ -126,7 +127,7 @@ class TestBackupSystem:
 
     def test_backup_preserves_data(self):
         create_backup()
-        backups = list(self.backup_dir.glob("dnsight_*.db"))
+        backups = list(self.backup_dir.glob("component_hunter_*.db"))
         backup_path = backups[0]
         conn = sqlite3.connect(backup_path)
         cursor = conn.execute("SELECT COUNT(*) FROM test")
@@ -173,7 +174,7 @@ class TestBackupEdgeCases:
     def test_duplicate_timestamp_handling(self):
         create_backup()
         create_backup()
-        backups = list(self.backup_dir.glob("dnsight_*.db"))
+        backups = list(self.backup_dir.glob("component_hunter_*.db"))
         assert len(backups) == 2
 
 

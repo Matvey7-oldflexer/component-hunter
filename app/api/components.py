@@ -5,12 +5,12 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from dnsight.config.settings import ComponentType
-from dnsight.core.database import SessionLocal
-from dnsight.core.models import ProductType
-from dnsight.services.component_service import ComponentService
-from dnsight.core.metrics import get_last_price
-from dnsight.core.schemas import ComponentItem, ComponentListResponse
+from component_hunter.config.settings import ComponentType
+from component_hunter.core.database import SessionLocal
+from component_hunter.core.models import ProductType
+from component_hunter.services.component_service import ComponentService
+from component_hunter.core.metrics import get_last_price
+from component_hunter.core.schemas import ComponentItem, ComponentListResponse
 
 router = APIRouter()
 

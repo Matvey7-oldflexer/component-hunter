@@ -1,4 +1,4 @@
-/* style.css — Component Hunter (DNSight) */
+/* style.css — Component Hunter (component_hunter) */
 /* Скрыть заголовок сайдбара */
 [data-testid="stSidebarHeader"] {
     display: none !important;

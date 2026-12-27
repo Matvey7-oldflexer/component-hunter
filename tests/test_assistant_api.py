@@ -21,7 +21,7 @@ def session_id():
     return int(time.time() * 1000) % 1000000
 
 
-@patch("dnsight.workers.update_passmark.update_passmark_scores")
+@patch("component_hunter.workers.update_passmark.update_passmark_scores")
 def test_start_assistant_build(mock_passmark, session_id):
     """Создание новой сборки через POST /api/assistant/start."""
     resp = client.post(f"/api/assistant/start?session_id={session_id}")
@@ -62,7 +62,7 @@ def test_get_state_nonexistent_session():
     assert resp.status_code == 200  # Создаёт новую пустую сессию
 
 
-@patch("dnsight.workers.update_passmark.update_passmark_scores")
+@patch("component_hunter.workers.update_passmark.update_passmark_scores")
 def test_select_component(mock_passmark, session_id):
     """Выбор компонента через POST /api/assistant/select/{session_id}."""
     client.post(f"/api/assistant/start?session_id={session_id}")
@@ -85,7 +85,7 @@ def test_select_component_invalid_type(session_id):
     assert resp.status_code == 400
 
 
-@patch("dnsight.workers.update_passmark.update_passmark_scores")
+@patch("component_hunter.workers.update_passmark.update_passmark_scores")
 def test_deselect_component(mock_passmark, session_id):
     """Удаление компонента через POST /api/assistant/deselect/{session_id}."""
     client.post(f"/api/assistant/start?session_id={session_id}")
@@ -102,7 +102,7 @@ def test_deselect_component(mock_passmark, session_id):
     assert data["selected_count"] == 0
 
 
-@patch("dnsight.workers.update_passmark.update_passmark_scores")
+@patch("component_hunter.workers.update_passmark.update_passmark_scores")
 def test_reset_build(mock_passmark, session_id):
     """Сброс сборки через POST /api/assistant/reset/{session_id}."""
     client.post(f"/api/assistant/start?session_id={session_id}")

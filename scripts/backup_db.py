@@ -13,7 +13,7 @@ from datetime import datetime
 from pathlib import Path
 
 # Конфигурация
-DB_PATH = Path(__file__).parent.parent / "dnsight.db"
+DB_PATH = Path(__file__).parent.parent / "component_hunter.db"
 BACKUP_DIR = Path(__file__).parent.parent / "backups"
 MAX_BACKUPS = 3
 LOG_FILE = Path(__file__).parent.parent / "logs" / "backup.log"
@@ -68,10 +68,10 @@ def get_existing_backups() -> list[Path]:
     
     Сортируем по имени файла (содержит timestamp), так как shutil.copy2 сохраняет mtime исходного файла.
     """
-    backups = list(BACKUP_DIR.glob("dnsight_*.db"))
+    backups = list(BACKUP_DIR.glob("component_hunter_*.db"))
     # Извлекаем timestamp из имени файла для сортировки
     def extract_timestamp(path: Path) -> str:
-        # Формат: dnsight_YYYYMMDD_HHMMSS_mmmmmm.db или dnsight_YYYYMMDD_HHMMSS_mmmmmm_N.db
+        # Формат: component_hunter_YYYYMMDD_HHMMSS_mmmmmm.db или component_hunter_YYYYMMDD_HHMMSS_mmmmmm_N.db
         name = path.stem  # убираем .db
         parts = name.split('_')
         if len(parts) >= 3:
@@ -112,7 +112,7 @@ def create_backup(vacuum_after: bool = False) -> bool:
 
     # Создание имени файла с timestamp (включая микросекунды для уникальности)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    backup_name = f"dnsight_{timestamp}.db"
+    backup_name = f"component_hunter_{timestamp}.db"
     backup_path = BACKUP_DIR / backup_name
 
     # Дополнительная защита: если файл уже существует (маловероятно, но возможно),
@@ -120,7 +120,7 @@ def create_backup(vacuum_after: bool = False) -> bool:
     counter = 0
     while backup_path.exists():
         counter += 1
-        backup_name = f"dnsight_{timestamp}_{counter}.db"
+        backup_name = f"component_hunter_{timestamp}_{counter}.db"
         backup_path = BACKUP_DIR / backup_name
 
     try:
@@ -175,7 +175,7 @@ def safe_create_backup(text_callback=None, vacuum_after: bool = False) -> bool:
 
 def main():
     """Точка входа для запуска из командной строки или планировщика."""
-    parser = argparse.ArgumentParser(description="Скрипт бэкапа базы данных DNSight")
+    parser = argparse.ArgumentParser(description="Скрипт бэкапа базы данных component_hunter")
     parser.add_argument("--vacuum", action="store_true", 
                         help="Выполнить VACUUM после бэкапа для освобождения места")
     args = parser.parse_args()

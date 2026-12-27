@@ -1,4 +1,4 @@
-"""Тесты для dnsight.core.schemas."""
+"""Тесты для component_hunter.core.schemas."""
 
 import sys
 from pathlib import Path
@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from pydantic import ValidationError
 
-from dnsight.core.schemas import (
+from component_hunter.core.schemas import (
     CPUComponentSchema,
     ComponentBase,
     ComponentItem,

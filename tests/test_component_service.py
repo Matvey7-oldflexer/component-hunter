@@ -1,5 +1,5 @@
 """
-Тесты для ComponentService (dnsight/services/component_service.py)
+Тесты для ComponentService (component_hunter/services/component_service.py)
 """
 
 import sys
@@ -11,9 +11,9 @@ import uuid
 
 from sqlalchemy import text
 
-from dnsight.config.settings import ComponentType
-from dnsight.core.database import SessionLocal, init_db
-from dnsight.core.models import (
+from component_hunter.config.settings import ComponentType
+from component_hunter.core.database import SessionLocal, init_db
+from component_hunter.core.models import (
     Attribute,
     AttributeValue,
     Model,
@@ -22,7 +22,7 @@ from dnsight.core.models import (
     Product,
     ProductType,
 )
-from dnsight.services.component_service import ComponentService
+from component_hunter.services.component_service import ComponentService
 
 
 class TestComponentService:

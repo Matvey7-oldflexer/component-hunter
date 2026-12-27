@@ -1,4 +1,4 @@
-from dnsight.core.database import engine
+from component_hunter.core.database import engine
 from sqlalchemy import inspect
 
 inspector = inspect(engine)

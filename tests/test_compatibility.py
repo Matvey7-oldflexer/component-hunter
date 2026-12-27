@@ -1,5 +1,5 @@
 """
-Тесты для сервиса совместимости (dnsight/services/compatibility.py)
+Тесты для сервиса совместимости (component_hunter/services/compatibility.py)
 """
 
 import sys
@@ -7,15 +7,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.components.case import CaseComponent
-from dnsight.components.cooler import CoolerComponent
-from dnsight.components.cpu import CPUComponent
-from dnsight.components.gpu import GPUComponent
-from dnsight.components.motherboard import MotherboardComponent
-from dnsight.components.psu import PSUComponent
-from dnsight.components.ram import RAMComponent
-from dnsight.config.settings import ComponentType
-from dnsight.services.compatibility import (
+from component_hunter.components.case import CaseComponent
+from component_hunter.components.cooler import CoolerComponent
+from component_hunter.components.cpu import CPUComponent
+from component_hunter.components.gpu import GPUComponent
+from component_hunter.components.motherboard import MotherboardComponent
+from component_hunter.components.psu import PSUComponent
+from component_hunter.components.ram import RAMComponent
+from component_hunter.config.settings import ComponentType
+from component_hunter.services.compatibility import (
     CompatibilityService,
     CompatibilityViolation,
     Severity,

@@ -4,9 +4,9 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from dnsight.core.database import SessionLocal, get_setting, set_setting, Setting
-from dnsight.config.settings import DNS_CATEGORIES, PASSMARK_CATEGORIES
-from dnsight.core.schemas import SettingUpdate
+from component_hunter.core.database import SessionLocal, get_setting, set_setting, Setting
+from component_hunter.config.settings import DNS_CATEGORIES, PASSMARK_CATEGORIES
+from component_hunter.core.schemas import SettingUpdate
 
 router = APIRouter()
 

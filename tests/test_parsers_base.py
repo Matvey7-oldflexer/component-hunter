@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/parsers/base.py
+Тесты для component_hunter/parsers/base.py
 """
 
 import sys
@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.parsers.base import BaseParser, random_ua
+from component_hunter.parsers.base import BaseParser, random_ua
 
 
 class TestBaseParserInit:
@@ -34,7 +34,7 @@ class TestBaseParserInit:
 
     def test_random_ua_returns_default_when_empty(self):
         """random_ua возвращает default User-Agent если USER_AGENTS пуст."""
-        with patch("dnsight.parsers.base.USER_AGENTS", []):
+        with patch("component_hunter.parsers.base.USER_AGENTS", []):
             ua = random_ua()
             assert ua == "Mozilla/5.0"
 
@@ -52,7 +52,7 @@ class TestBaseParserGetSoup:
 
         with (
             patch.object(parser.session, "get", return_value=mock_response),
-            patch("dnsight.parsers.base.random_ua", return_value="test-ua"),
+            patch("component_hunter.parsers.base.random_ua", return_value="test-ua"),
         ):
             soup = parser._get_soup("https://example.com")
             assert soup is not None
@@ -65,8 +65,8 @@ class TestBaseParserGetSoup:
 
         with (
             patch.object(parser.session, "get", side_effect=Exception("Network error")),
-            patch("dnsight.parsers.base.random_ua", return_value="test-ua"),
-            patch("dnsight.parsers.base.time.sleep"),
+            patch("component_hunter.parsers.base.random_ua", return_value="test-ua"),
+            patch("component_hunter.parsers.base.time.sleep"),
         ):
             try:
                 parser._get_soup("https://example.com", retries=2)
@@ -82,7 +82,7 @@ class TestBaseParserGetSoup:
 
         with (
             patch.object(parser.session, "get", return_value=mock_response),
-            patch("dnsight.parsers.base.random_ua", return_value="test-ua"),
+            patch("component_hunter.parsers.base.random_ua", return_value="test-ua"),
         ):
             try:
                 parser._get_soup("https://example.com", retries=1)

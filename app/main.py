@@ -9,8 +9,8 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 
-from dnsight.core.database import init_db
-from dnsight.core.logging import get_logger
+from component_hunter.core.database import init_db
+from component_hunter.core.logging import get_logger
 from app.api.diagnostics import metrics_collector
 
 # Импорт Celery для регистрации задач и настройки воркера
@@ -28,7 +28,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Component Hunter API",
-    description="API для подбора комплектующих ПК (DNSight)",
+    description="API для подбора комплектующих ПК (Component Hunter)",
     version="1.0.0",
     lifespan=lifespan,
 )

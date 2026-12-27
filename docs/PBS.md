@@ -2,7 +2,7 @@
 
 ## Уровень 1 — Весь продукт
 
-**Component Hunter (DNSight)** — инструмент для автоматического сбора и анализа комплектующих ПК с DNS-Shop и PassMark.
+**Component Hunter (component_hunter)** — инструмент для автоматического сбора и анализа комплектующих ПК с DNS-Shop и PassMark.
 
 ---
 

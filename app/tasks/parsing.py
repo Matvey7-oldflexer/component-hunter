@@ -9,14 +9,14 @@
 import uuid
 from typing import Any, Optional
 
-from dnsight.config.settings import DNS_CATEGORIES, CATEGORY_MAPPING
-from dnsight.core.database import SessionLocal, get_setting_json
-from dnsight.core.logging import get_logger
-from dnsight.parsers.dns import DNSParser
-from dnsight.parsers.passmark import PassMarkParser
-from dnsight.workers.recalc import recalculate_scores
-from dnsight.workers.update_passmark import update_passmark_scores
-from dnsight.workers.saver import (
+from component_hunter.config.settings import DNS_CATEGORIES, CATEGORY_MAPPING
+from component_hunter.core.database import SessionLocal, get_setting_json
+from component_hunter.core.logging import get_logger
+from component_hunter.parsers.dns import DNSParser
+from component_hunter.parsers.passmark import PassMarkParser
+from component_hunter.workers.recalc import recalculate_scores
+from component_hunter.workers.update_passmark import update_passmark_scores
+from component_hunter.workers.saver import (
     save_product_and_attributes,
     mark_unseen_products_inactive,
     clear_seen_products,

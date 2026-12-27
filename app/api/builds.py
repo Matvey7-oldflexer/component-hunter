@@ -6,10 +6,10 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from dnsight.core.database import SessionLocal, log_change
-from dnsight.core.models import SavedBuild
-from dnsight.core.schemas import BuildCreate, SavedBuildResponse, BuildExport
-from dnsight.services.component_service import ComponentService
+from component_hunter.core.database import SessionLocal, log_change
+from component_hunter.core.models import SavedBuild
+from component_hunter.core.schemas import BuildCreate, SavedBuildResponse, BuildExport
+from component_hunter.services.component_service import ComponentService
 
 router = APIRouter()
 

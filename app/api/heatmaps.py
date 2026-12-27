@@ -5,11 +5,11 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from dnsight.core.database import SessionLocal
-from dnsight.core.models import Product, ProductType
-from dnsight.services.compatibility import CompatibilityService
-from dnsight.services.component_service import ComponentService
-from dnsight.components.base import BaseComponent
+from component_hunter.core.database import SessionLocal
+from component_hunter.core.models import Product, ProductType
+from component_hunter.services.compatibility import CompatibilityService
+from component_hunter.services.component_service import ComponentService
+from component_hunter.components.base import BaseComponent
 
 router = APIRouter()
 
@@ -49,7 +49,7 @@ def get_heatmap(
 ):
     """Получить тепловую карту совместимости для типа компонента."""
     try:
-        from dnsight.config.settings import ComponentType
+        from component_hunter.config.settings import ComponentType
 
         ctype = ComponentType(component_type)
     except ValueError:

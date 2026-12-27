@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/components/cooler.py
+Тесты для component_hunter/components/cooler.py
 """
 
 import sys
@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.components.cooler import CoolerComponent
+from component_hunter.components.cooler import CoolerComponent
 
 
 class TestCoolerComponent:
@@ -27,11 +27,11 @@ class TestCoolerComponent:
 
     def test_cooler_component_init(self):
         """Инициализация CoolerComponent."""
-        with patch("dnsight.components.cooler.Product") as mock_product_class:
+        with patch("component_hunter.components.cooler.Product") as mock_product_class:
             mock_product_class.query.filter_by.return_value.first.return_value = (
                 self.mock_product
             )
-            with patch("dnsight.components.cooler.AttributeValue") as mock_attr_value:
+            with patch("component_hunter.components.cooler.AttributeValue") as mock_attr_value:
                 mock_attr_value.query.filter_by.return_value.all.return_value = []
                 component = CoolerComponent(self.db, self.model_id, self.name)
                 assert component.model_id == self.model_id
@@ -39,7 +39,7 @@ class TestCoolerComponent:
 
     def test_get_score(self):
         """Возвращает скор кулера."""
-        with patch("dnsight.components.cooler.get_last_score", return_value=65.0):
+        with patch("component_hunter.components.cooler.get_last_score", return_value=65.0):
             component = CoolerComponent(self.db, self.model_id, self.name)
             score = component.get_score()
             assert score == 65.0
@@ -52,7 +52,7 @@ class TestCoolerComponent:
 
     def test_get_benefit(self):
         """Возвращает benefit кулера."""
-        with patch("dnsight.components.cooler.get_last_benefit", return_value=0.7):
+        with patch("component_hunter.components.cooler.get_last_benefit", return_value=0.7):
             component = CoolerComponent(self.db, self.model_id, self.name, product_id=1)
             benefit = component.get_benefit()
             assert benefit == 0.7
