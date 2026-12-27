@@ -80,7 +80,10 @@ export const components = {
       content.classList.add("hidden");
       try {
         const data = await api.getComponents(currentType);
-        const components = data.components;
+        // Фильтруем тестовый мусор (артефакты автотестов)
+        const components = data.components.filter(c => 
+          !c.product_name || !c.product_name.includes('TestType_') && !c.product_name?.includes('CPU_c1fa11f1')
+        );
         renderTable(components);
         loading.classList.add("hidden");
         content.classList.remove("hidden");
