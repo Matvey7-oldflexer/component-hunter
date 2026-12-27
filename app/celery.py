@@ -1,4 +1,4 @@
-"""Celery конфигурация для фоновых задач DNSight.
+"""Celery конфигурация для фоновых задач component_hunter.
 
 Требует Redis сервер для брокера и результатов.
 Запуск воркера: celery -A app.celery worker --loglevel=info
@@ -11,7 +11,7 @@ from celery import Celery
 REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
 
 celery_app = Celery(
-    "dnsight",
+    "component_hunter",
     broker=REDIS_URL,
     backend=REDIS_URL,
     include=["app.tasks.parsing"],

@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/core/backup.py
+Тесты для component_hunter/core/backup.py
 """
 
 import sys
@@ -11,7 +11,7 @@ import sqlite3
 import tempfile
 from pathlib import Path as PathLib
 
-from dnsight.core.backup import (
+from component_hunter.core.backup import (
     check_db_integrity,
     create_backup,
     vacuum_database,
@@ -101,7 +101,7 @@ class TestCreateBackup:
 
     def test_create_backup_success(self):
         """Успешное создание бэкапа."""
-        import dnsight.core.backup as backup_module
+        import component_hunter.core.backup as backup_module
 
         orig_db_path = backup_module.DB_PATH
         orig_backup_dir = backup_module.BACKUP_DIR
@@ -111,7 +111,7 @@ class TestCreateBackup:
         try:
             result = create_backup()
             assert result is True
-            backups = list(self.backup_dir.glob("dnsight_*.db"))
+            backups = list(self.backup_dir.glob("component_hunter_*.db"))
             assert len(backups) == 1
         finally:
             backup_module.DB_PATH = orig_db_path
@@ -119,7 +119,7 @@ class TestCreateBackup:
 
     def test_create_backup_missing_db(self):
         """Бэкап когда БД не существует."""
-        import dnsight.core.backup as backup_module
+        import component_hunter.core.backup as backup_module
 
         orig_db_path = backup_module.DB_PATH
         backup_module.DB_PATH = self.temp_dir / "nonexistent.db"
@@ -132,7 +132,7 @@ class TestCreateBackup:
 
     def test_create_backup_integrity_check(self):
         """Бэкап не создается при ошибке целостности."""
-        import dnsight.core.backup as backup_module
+        import component_hunter.core.backup as backup_module
 
         orig_db_path = backup_module.DB_PATH
         backup_module.DB_PATH = self.db_path

@@ -16,12 +16,12 @@ import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-# Добавляем корень проекта в sys.path для импорта dnsight
+# Добавляем корень проекта в sys.path для импорта component_hunter
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.core.database import SessionLocal, init_db
-from dnsight.core.backup import safe_create_backup
-from dnsight.core.models import Product, PriceHistory
+from component_hunter.core.database import SessionLocal, init_db
+from component_hunter.core.backup import safe_create_backup
+from component_hunter.core.models import Product, PriceHistory
 
 # Настройка логирования
 LOG_FILE = Path(__file__).parent.parent / "logs" / "product_activity.log"
@@ -110,7 +110,7 @@ def deactivate_stale_products(db, days: int) -> int:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Активация и деактивация компонентов в БД DNSight"
+        description="Активация и деактивация компонентов в БД component_hunter"
     )
     parser.add_argument(
         "--activate-all",

@@ -1,4 +1,4 @@
-"""Тесты для dnsight.core.metrics."""
+"""Тесты для component_hunter.core.metrics."""
 
 import sys
 from datetime import datetime, timedelta
@@ -9,14 +9,14 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from dnsight.core.database import Base
-from dnsight.core.metrics import (
+from component_hunter.core.database import Base
+from component_hunter.core.metrics import (
     get_delta_ratio,
     get_last_benefit,
     get_last_price,
     get_last_score,
 )
-from dnsight.core.models import (
+from component_hunter.core.models import (
     BenefitHistory,
     Model,
     ModelScore,

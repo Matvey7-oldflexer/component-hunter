@@ -1,4 +1,4 @@
-# ARCHITECTURE.md — Архитектура системы Component Hunter (DNSight)
+# ARCHITECTURE.md — Архитектура системы Component Hunter (component_hunter)
 
 ## 1. Стек технологий
 
@@ -26,52 +26,52 @@
 └─────────────────────────────────────────────────────────┘
                               │
 ┌─────────────────────────────────────────────────────────┐
-│               SERVICES LAYER (dnsight/services/)        │
+│               SERVICES LAYER (component_hunter/services/)        │
 │  component_service.py — работа с компонентами           │
 │  compatibility.py — проверка совместимости              │
 │  heatmap_service.py — тепловые карты                    │
 └─────────────────────────────────────────────────────────┘
                               │
 ┌─────────────────────────────────────────────────────────┐
-│             ASSISTANTS LAYER (dnsight/assistants/)      │
+│             ASSISTANTS LAYER (component_hunter/assistants/)      │
 │  build_assistant.py — ассистент поэтапной сборки ПК     │
 └─────────────────────────────────────────────────────────┘
                               │
 ┌─────────────────────────────────────────────────────────┐
-│             COMPONENTS LAYER (dnsight/components/)      │
+│             COMPONENTS LAYER (component_hunter/components/)      │
 │  base.py — базовый класс компонента                     │
 │  cpu.py, gpu.py, motherboard.py, case.py,               │
 │  cooler.py, ram.py, psu.py, storage.py                  │
 └─────────────────────────────────────────────────────────┘
                               │
 ┌─────────────────────────────────────────────────────────┐
-│             CALCULATORS LAYER (dnsight/calculators/)    │
+│             CALCULATORS LAYER (component_hunter/calculators/)    │
 │  benefit.py — расчёт Benefit, нормализация              │
 │  normalization.py — приведение скоров к шкале           │
 └─────────────────────────────────────────────────────────┘
                               │
 ┌─────────────────────────────────────────────────────────┐
-│               WORKERS LAYER (dnsight/workers/)          │
+│               WORKERS LAYER (component_hunter/workers/)          │
 │  saver.py — сохранение данных в БД                      │
 │  recalc.py — пересчёт скоров                            │
 │  update_passmark.py — обновление скоров PassMark        │
 └─────────────────────────────────────────────────────────┘
                               │
 ┌─────────────────────────────────────────────────────────┐
-│              PARSERS LAYER (dnsight/parsers/)           │
+│              PARSERS LAYER (component_hunter/parsers/)           │
 │  dns.py — парсер DNS-Shop                               │
 │  passmark.py — парсер PassMark                          │
 └─────────────────────────────────────────────────────────┘
                               │
 ┌─────────────────────────────────────────────────────────┐
-│                CONFIG LAYER (dnsight/config/)           │
+│                CONFIG LAYER (component_hunter/config/)           │
 │  settings.py — конфигурация, константы                  │
 │  attributes.py — константы атрибутов                    │
 │  colors.py — цветовая палитра                           │
 └─────────────────────────────────────────────────────────┘
                               │
 ┌─────────────────────────────────────────────────────────┐
-│                 CORE LAYER (dnsight/core/)              │
+│                 CORE LAYER (component_hunter/core/)              │
 │  database.py — SessionLocal, init_db, движок БД         │
 │  models.py — SQLAlchemy модели                          │
 │  logging.py — настройка логирования                     │
@@ -98,7 +98,7 @@
 | `static/` | Статические ресурсы (CSS, изображения, favicon) |
 | `logs/` | Логи приложения |
 | `backups/` | Автоматические бэкапы БД (ротация, последние 3) |
-| `dnsight/utils/` | Утилиты (chrome_version.py, queries.py — запросы к БД) |
+| `component_hunter/utils/` | Утилиты (chrome_version.py, queries.py — запросы к БД) |
 
 ## 3. Модели данных (SQLAlchemy)
 
@@ -120,22 +120,22 @@
 ## 4. Поток данных
 
 ### Парсинг DNS-Shop
-1. `run_parser.py` → `dnsight/parsers/dns.py` → сбор категорий, товаров, характеристик
-2. `dnsight/workers/saver.py` → сохранение в БД через SQLAlchemy
+1. `run_parser.py` → `component_hunter/parsers/dns.py` → сбор категорий, товаров, характеристик
+2. `component_hunter/workers/saver.py` → сохранение в БД через SQLAlchemy
 3. Бэкап БД перед парсингом (автоматически)
 
 ### Обновление PassMark
-1. `python -m dnsight.workers.update_passmark` → `dnsight/parsers/passmark.py` → получение скоров
+1. `python -m component_hunter.workers.update_passmark` → `component_hunter/parsers/passmark.py` → получение скоров
 2. Сохранение в `model_scores` через `saver.py`
 
 ### Пересчёт скоров и Benefit
-1. `python -m dnsight.workers.recalc` → пересчёт скоров по формулам
+1. `python -m component_hunter.workers.recalc` → пересчёт скоров по формулам
 2. `python scripts/recalc_benefit_for_types.py` → пересчёт Benefit для всех типов
 
 ### Работа API
 1. `uvicorn app.main:app` → запуск FastAPI сервера
 2. Фронтенд (`frontend/`) обращается к API через `fetch()`
-3. API роутеры обращаются к `dnsight/services/` для получения данных
+3. API роутеры обращаются к `component_hunter/services/` для получения данных
 4. Сервисы запрашивают БД через SQLAlchemy Session
 5. Фоновые задачи парсинга выполняются через `BackgroundTasks` с `task_id` для отслеживания прогресса
 
@@ -143,13 +143,13 @@
 
 ### Ассистент подбора ПК
 1. Пользователь выбирает тип первого компонента через выпадающий список на фронтенде
-2. `BuildAssistant` (`dnsight/assistants/build_assistant.py`) управляет состоянием сборки
+2. `BuildAssistant` (`component_hunter/assistants/build_assistant.py`) управляет состоянием сборки
 3. На каждом этапе отображаются совместимые компоненты, отсортированные по Benefit
 4. Для CPU/GPU — сортировка по комбинированному скору из тепловых карт
 5. Отображается итоговая стоимость, TDP системы, рекомендуемая мощность БП
 
 ### Тепловые карты
-1. `dashboard/pages/heatmaps.py` → `dnsight/services/heatmap_service.py`
+1. `dashboard/pages/heatmaps.py` → `component_hunter/services/heatmap_service.py`
 2. Загрузка CPU, GPU, Motherboard из БД
 3. Построение матриц совместимости (сокет, PCIe, питание)
 4. Визуализация через Plotly
@@ -166,7 +166,7 @@
 
 | Проблема | Описание | Решение |
 |----------|----------|---------|
-| `database is locked` | Блокировка SQLite при параллельном доступе | Исправлено: `timeout=30` в `connect_args` + `PRAGMA busy_timeout=30000` при каждом подключении (см. `dnsight/core/database.py`) |
+| `database is locked` | Блокировка SQLite при параллельном доступе | Исправлено: `timeout=30` в `connect_args` + `PRAGMA busy_timeout=30000` при каждом подключении (см. `component_hunter/core/database.py`) |
 | Нет сервера для APScheduler | Автообновление не работает автоматически | Запуск вручную или через cron/Task Scheduler |
 | Тестовые данные в БД | Тесты могут оставлять мусор в БД | Исправлено: teardown_method удаляет тестовые данные |
 | Хеш в названиях компонентов | Некоторые товары с DNS имеют хеш в названии | Удалены из БД, парсер оставляет как есть |
@@ -176,7 +176,7 @@
 ## 8. Мониторинг и логирование
 
 ### Ротация логов
-- `dnsight/core/logging.py` использует `RotatingFileHandler` вместо `FileHandler`
+- `component_hunter/core/logging.py` использует `RotatingFileHandler` вместо `FileHandler`
 - Параметры ротации: `max_bytes=10 MB`, `backup_count=5` (по умолчанию)
 - Настраиваются через аргументы `setup_logging()` и `get_logger()`
 

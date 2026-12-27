@@ -1,0 +1,1 @@
+"""Утилиты component_hunter — вынесены из dashboard/utils.py для независимости от Streamlit."""

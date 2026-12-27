@@ -9,12 +9,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.core.database import SessionLocal, init_db
-from dnsight.core.models import ProductType, Product, Model, ModelScore, PriceHistory, BenefitHistory, Attribute, AttributeValue
-from dnsight.services.component_service import ComponentService
-from dnsight.services.compatibility import CompatibilityService
-from dnsight.config.settings import ComponentType
-from dnsight.core.metrics import get_last_price, get_last_score, get_last_benefit
+from component_hunter.core.database import SessionLocal, init_db
+from component_hunter.core.models import ProductType, Product, Model, ModelScore, PriceHistory, BenefitHistory, Attribute, AttributeValue
+from component_hunter.services.component_service import ComponentService
+from component_hunter.services.compatibility import CompatibilityService
+from component_hunter.config.settings import ComponentType
+from component_hunter.core.metrics import get_last_price, get_last_score, get_last_benefit
 
 
 def timed(name, func, *args, **kwargs):
@@ -81,7 +81,7 @@ def profile_dashboard_utils(db):
 def profile_build_assistant(db):
     """Замеряет время инициализации BuildAssistant."""
     print("\n=== BuildAssistant ===")
-    from dnsight.assistants.build_assistant import BuildAssistant
+    from component_hunter.assistants.build_assistant import BuildAssistant
     service = ComponentService(db)
 
     timed("BuildAssistant init",
@@ -105,7 +105,7 @@ def profile_build_assistant(db):
 
 def main():
     print("=" * 60)
-    print("Профилирование производительности дашборда DNSight")
+    print("Профилирование производительности дашборда component_hunter")
     print("=" * 60)
 
     init_db()

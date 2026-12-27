@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/components/psu.py
+Тесты для component_hunter/components/psu.py
 """
 
 import sys
@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.components.psu import PSUComponent
+from component_hunter.components.psu import PSUComponent
 
 
 class TestPSUComponent:
@@ -27,11 +27,11 @@ class TestPSUComponent:
 
     def test_psu_component_init(self):
         """Инициализация PSUComponent."""
-        with patch("dnsight.components.psu.Product") as mock_product_class:
+        with patch("component_hunter.components.psu.Product") as mock_product_class:
             mock_product_class.query.filter_by.return_value.first.return_value = (
                 self.mock_product
             )
-            with patch("dnsight.components.psu.AttributeValue") as mock_attr_value:
+            with patch("component_hunter.components.psu.AttributeValue") as mock_attr_value:
                 mock_attr_value.query.filter_by.return_value.all.return_value = []
                 component = PSUComponent(self.db, self.model_id, self.name)
                 assert component.model_id == self.model_id
@@ -39,14 +39,14 @@ class TestPSUComponent:
 
     def test_get_score(self):
         """Возвращает скор БП."""
-        with patch("dnsight.components.psu.get_last_score", return_value=70.0):
+        with patch("component_hunter.components.psu.get_last_score", return_value=70.0):
             component = PSUComponent(self.db, self.model_id, self.name)
             score = component.get_score()
             assert score == 70.0
 
     def test_get_benefit(self):
         """Возвращает benefit БП."""
-        with patch("dnsight.components.psu.get_last_benefit", return_value=0.65):
+        with patch("component_hunter.components.psu.get_last_benefit", return_value=0.65):
             component = PSUComponent(
                 self.db, self.model_id, self.name, product=self.mock_product
             )

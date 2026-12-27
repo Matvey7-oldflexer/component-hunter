@@ -1,4 +1,4 @@
-"""Тесты для модуля логирования с ротацией (dnsight/core/logging.py)."""
+"""Тесты для модуля логирования с ротацией (component_hunter/core/logging.py)."""
 
 import logging
 import os
@@ -7,7 +7,7 @@ from logging.handlers import RotatingFileHandler
 
 import pytest
 
-from dnsight.core.logging import get_logger, setup_logging
+from component_hunter.core.logging import get_logger, setup_logging
 
 
 @pytest.fixture

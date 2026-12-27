@@ -1,5 +1,5 @@
 """
-Тесты для модуля нормализации (dnsight/calculators/normalization.py)
+Тесты для модуля нормализации (component_hunter/calculators/normalization.py)
 """
 
 import sys
@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.calculators.normalization import (
+from component_hunter.calculators.normalization import (
     extract_lan_speed,
     extract_number,
     extract_pcie_version,

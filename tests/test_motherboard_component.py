@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/components/motherboard.py
+Тесты для component_hunter/components/motherboard.py
 """
 
 import sys
@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.components.motherboard import MotherboardComponent
+from component_hunter.components.motherboard import MotherboardComponent
 
 
 class TestMotherboardComponent:
@@ -27,12 +27,12 @@ class TestMotherboardComponent:
 
     def test_motherboard_component_init(self):
         """Инициализация MotherboardComponent."""
-        with patch("dnsight.components.motherboard.Product") as mock_product_class:
+        with patch("component_hunter.components.motherboard.Product") as mock_product_class:
             mock_product_class.query.filter_by.return_value.first.return_value = (
                 self.mock_product
             )
             with patch(
-                "dnsight.components.motherboard.AttributeValue"
+                "component_hunter.components.motherboard.AttributeValue"
             ) as mock_attr_value:
                 mock_attr_value.query.filter_by.return_value.all.return_value = []
                 component = MotherboardComponent(self.db, self.model_id, self.name)
@@ -41,7 +41,7 @@ class TestMotherboardComponent:
 
     def test_get_score(self):
         """Возвращает скор материнской платы."""
-        with patch("dnsight.components.motherboard.get_last_score", return_value=80.0):
+        with patch("component_hunter.components.motherboard.get_last_score", return_value=80.0):
             component = MotherboardComponent(self.db, self.model_id, self.name)
             score = component.get_score()
             assert score == 80.0
@@ -54,7 +54,7 @@ class TestMotherboardComponent:
 
     def test_get_benefit(self):
         """Возвращает benefit материнской платы."""
-        with patch("dnsight.components.motherboard.get_last_benefit", return_value=0.7):
+        with patch("component_hunter.components.motherboard.get_last_benefit", return_value=0.7):
             component = MotherboardComponent(
                 self.db, self.model_id, self.name, product_id=1
             )

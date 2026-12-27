@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/utils/chrome_version.py
+Тесты для component_hunter/utils/chrome_version.py
 """
 
 import sys
@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.utils.chrome_version import detect_chrome_version, is_chrome_installed
+from component_hunter.utils.chrome_version import detect_chrome_version, is_chrome_installed
 
 
 class TestDetectChromeVersion:
@@ -41,14 +41,14 @@ class TestDetectChromeVersion:
     def test_is_chrome_installed_true(self):
         """is_chrome_installed возвращает True когда Chrome установлен."""
         with patch(
-            "dnsight.utils.chrome_version.detect_chrome_version", return_value=120
+            "component_hunter.utils.chrome_version.detect_chrome_version", return_value=120
         ):
             assert is_chrome_installed() is True
 
     def test_is_chrome_installed_false(self):
         """is_chrome_installed возвращает False когда Chrome не установлен."""
         with patch(
-            "dnsight.utils.chrome_version.detect_chrome_version",
+            "component_hunter.utils.chrome_version.detect_chrome_version",
             side_effect=RuntimeError("Chrome not found"),
         ):
             assert is_chrome_installed() is False
@@ -119,12 +119,12 @@ class TestDetectChromeVersionExtended:
 
         with (
             patch("sys.platform", "win32"),
-            patch("dnsight.utils.chrome_version.winreg") as mock_winreg,
+            patch("component_hunter.utils.chrome_version.winreg") as mock_winreg,
             patch(
-                "dnsight.utils.chrome_version.subprocess.run",
+                "component_hunter.utils.chrome_version.subprocess.run",
                 side_effect=FileNotFoundError(),
             ),
-            patch("dnsight.utils.chrome_version.os.path.exists", return_value=False),
+            patch("component_hunter.utils.chrome_version.os.path.exists", return_value=False),
         ):
             mock_hklm_key = MagicMock()
             mock_hklm_key.__enter__ = MagicMock(return_value=mock_hklm_key)
@@ -149,7 +149,7 @@ class TestMainBlock:
 
     def test_main_block_runtime_error(self):
         """Блок main обрабатывает RuntimeError."""
-        import dnsight.utils.chrome_version as cv_module
+        import component_hunter.utils.chrome_version as cv_module
 
         with (
             patch.object(
@@ -164,7 +164,7 @@ class TestMainBlock:
 
     def test_main_block_success(self):
         """Блок main при успешном определении версии."""
-        import dnsight.utils.chrome_version as cv_module
+        import component_hunter.utils.chrome_version as cv_module
 
         with (
             patch.object(cv_module, "detect_chrome_version", return_value=120),

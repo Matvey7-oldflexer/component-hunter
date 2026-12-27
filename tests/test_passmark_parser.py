@@ -1,5 +1,5 @@
 """
-Тесты для dnsight/parsers/passmark.py (части, не требующие браузера).
+Тесты для component_hunter/parsers/passmark.py (части, не требующие браузера).
 """
 
 import sys
@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.parsers.passmark import PassMarkParser
+from component_hunter.parsers.passmark import PassMarkParser
 
 
 class TestPassMarkParserInit:
@@ -114,7 +114,7 @@ class TestEnsureDriverNoChrome:
 
     def test_ensure_driver_returns_none_when_no_chrome(self):
         """ensure_driver возвращает None если Chrome не установлен."""
-        with patch("dnsight.parsers.passmark.is_chrome_installed", return_value=False):
+        with patch("component_hunter.parsers.passmark.is_chrome_installed", return_value=False):
             parser = PassMarkParser()
             result = parser.ensure_driver()
             assert result is None
@@ -128,8 +128,8 @@ class TestGetDriverErrorHandling:
         """_get_driver логирует ошибку если Chrome не установлен."""
         parser = PassMarkParser()
         with (
-            patch("dnsight.parsers.passmark.is_chrome_installed", return_value=False),
-            patch("dnsight.parsers.passmark.logger") as mock_logger,
+            patch("component_hunter.parsers.passmark.is_chrome_installed", return_value=False),
+            patch("component_hunter.parsers.passmark.logger") as mock_logger,
         ):
             result = parser._get_driver()
             assert result is None
@@ -139,12 +139,12 @@ class TestGetDriverErrorHandling:
         """_get_driver возвращает None при исключении инициализации."""
         parser = PassMarkParser()
         with (
-            patch("dnsight.parsers.passmark.is_chrome_installed", return_value=True),
-            patch("dnsight.parsers.passmark.uc") as mock_uc,
-            patch("dnsight.parsers.passmark.detect_chrome_version", return_value=120),
+            patch("component_hunter.parsers.passmark.is_chrome_installed", return_value=True),
+            patch("component_hunter.parsers.passmark.uc") as mock_uc,
+            patch("component_hunter.parsers.passmark.detect_chrome_version", return_value=120),
         ):
             mock_uc.Chrome.side_effect = Exception("Driver init failed")
-            with patch("dnsight.parsers.passmark.logger") as mock_logger:
+            with patch("component_hunter.parsers.passmark.logger") as mock_logger:
                 result = parser._get_driver()
                 assert result is None
                 assert parser.driver is None
@@ -155,7 +155,7 @@ class TestGetDriverErrorHandling:
         parser = PassMarkParser()
         with (
             patch.object(parser, "_get_driver", return_value=None),
-            patch("dnsight.parsers.passmark.logger") as mock_logger,
+            patch("component_hunter.parsers.passmark.logger") as mock_logger,
         ):
             result = parser._search_cpu("Intel Core i5")
             assert result is None
@@ -168,7 +168,7 @@ class TestGetDriverErrorHandling:
         parser = PassMarkParser()
         with (
             patch.object(parser, "_get_driver", return_value=None),
-            patch("dnsight.parsers.passmark.logger") as mock_logger,
+            patch("component_hunter.parsers.passmark.logger") as mock_logger,
         ):
             result = parser._search_gpu("NVIDIA RTX 3060")
             assert result is None
@@ -181,7 +181,7 @@ class TestGetDriverErrorHandling:
         parser = PassMarkParser()
         mock_driver = MagicMock()
         parser.driver = mock_driver
-        with patch("dnsight.parsers.passmark.logger") as mock_logger:
+        with patch("component_hunter.parsers.passmark.logger") as mock_logger:
             parser.close()
             mock_driver.quit.assert_called_once()
             mock_logger.info.assert_called_with("Драйвер PassMark закрыт")
@@ -195,7 +195,7 @@ class TestGetDriverErrorHandling:
     def test_get_score_unsupported_type_logs_error(self):
         """get_score логирует ошибку для неподдерживаемого типа."""
         parser = PassMarkParser()
-        with patch("dnsight.parsers.passmark.logger") as mock_logger:
+        with patch("component_hunter.parsers.passmark.logger") as mock_logger:
             result = parser.get_score("Intel Core i5", "RAM")
             assert result is None
             mock_logger.error.assert_called_with("Неподдерживаемый тип компонента: RAM")

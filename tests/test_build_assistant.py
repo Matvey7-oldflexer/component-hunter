@@ -1,5 +1,5 @@
 """
-Тесты для модуля ассистента подбора ПК (dnsight/assistants/build_assistant.py).
+Тесты для модуля ассистента подбора ПК (component_hunter/assistants/build_assistant.py).
 """
 
 import sys
@@ -12,21 +12,21 @@ import uuid
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
 
-from dnsight.assistants.build_assistant import (
+from component_hunter.assistants.build_assistant import (
     RECOMMENDED_STEPS,
     BuildAssistant,
     BuildState,
     BuildStep,
 )
-from dnsight.config.attributes import (
+from component_hunter.config.attributes import (
     ATTR_CPU_TDP,
     ATTR_GPU_POWER,
     ATTR_PSU_POWER,
     ATTR_SOCKET,
 )
-from dnsight.config.settings import ComponentType
-from dnsight.core.database import Base
-from dnsight.core.models import (
+from component_hunter.config.settings import ComponentType
+from component_hunter.core.database import Base
+from component_hunter.core.models import (
     Attribute,
     AttributeValue,
     Model,
@@ -35,7 +35,7 @@ from dnsight.core.models import (
     Product,
     ProductType,
 )
-from dnsight.services.component_service import ComponentService
+from component_hunter.services.component_service import ComponentService
 
 
 class TestBuildState:

@@ -5,7 +5,7 @@ from typing import Any
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from dnsight.core.database import SessionLocal
+from component_hunter.core.database import SessionLocal
 
 router = APIRouter()
 

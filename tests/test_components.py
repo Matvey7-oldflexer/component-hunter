@@ -1,5 +1,5 @@
 """
-Тесты для функций расчёта скоров компонентов (dnsight/workers/saver.py)
+Тесты для функций расчёта скоров компонентов (component_hunter/workers/saver.py)
 """
 
 import sys
@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from dnsight.workers.saver import (
+from component_hunter.workers.saver import (
     calculate_case_score,
     calculate_cooler_score,
     calculate_motherboard_score,

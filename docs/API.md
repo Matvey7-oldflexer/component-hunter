@@ -1,4 +1,4 @@
-# API.md — REST API Reference (DNSight / Component Hunter)
+# API.md — REST API Reference (component_hunter / Component Hunter)
 
 Базовый URL: `http://localhost:8000`  
 Документация Swagger UI: `http://localhost:8000/docs`  
