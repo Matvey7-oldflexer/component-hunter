@@ -5,10 +5,10 @@ export const components = {
     container.innerHTML = `<h1><i class="fas fa-table"></i> Компоненты</h1>
       <div class="card" style="margin-bottom: 1rem;">
         <div class="tabs" id="component-tabs"></div>
-        <button class="btn" id="refresh-btn" style="float: right;"><i class="fas fa-refresh"></i> Обновить</button>
+        <button class="btn btn-secondary" id="refresh-btn"><i class="fas fa-refresh"></i> Обновить</button>
       </div>
       <div id="components-loading" class="card">
-        <div class="spinner"></div> Загрузка...
+        <div class="spinner"></div> Загрузка данных...
       </div>
       <div id="components-content" class="hidden">
         <div id="components-table-container"></div>

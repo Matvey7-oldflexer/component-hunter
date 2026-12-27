@@ -3,7 +3,10 @@ import api from "../api.js";
 export const heatmaps = {
   async render(container, api) {
     container.innerHTML = `
-      <h1><i class="fas fa-th"></i> Тепловые карты совместимости</h1>
+      <div class="section-header">
+        <h1><i class="fas fa-th"></i> Тепловые карты совместимости</h1>
+        <p>Матрицы совместимости компонентов по сокету, питанию и другим параметрам</p>
+      </div>
       <div class="card" style="margin-bottom: 1rem;">
         <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
           <label style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 500; white-space: nowrap;">
@@ -14,7 +17,7 @@ export const heatmaps = {
             <i class="fas fa-sync-alt"></i> Загрузить карту
           </button>
         </div>
-        <div id="heatmap-empty" class="empty-state" style="display: none;">
+        <div id="heatmap-empty" class="table-empty" style="display: none;">
           <i class="fas fa-exclamation-triangle"></i>
           <h3>Нет данных</h3>
           <p>Запустите парсинг и пересчёт скоров, чтобы построить тепловую карту совместимости.</p>
@@ -77,12 +80,12 @@ export const heatmaps = {
 
     function renderHeatmap(heatmap) {
       if (!heatmap || heatmap.length === 0) {
-        listEl.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><h3>Нет данных</h3><p>Тепловая карта пуста.</p></div>';
+        listEl.innerHTML = '<div class="table-empty"><i class="fas fa-exclamation-triangle"></i><h3>Нет данных</h3><p>Тепловая карта пуста.</p></div>';
         return;
       }
       let html = "<ul>";
       for (const row of heatmap) {
-        html += `<li style="margin-bottom: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card-bg);">
+        html += `<li style="margin-bottom: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card-bg);">
           <div style="display: flex; justify-content: space-between; align-items: start;">
             <div>
               <strong>${row.product_name || row.component_name || "—"}</strong><br>
