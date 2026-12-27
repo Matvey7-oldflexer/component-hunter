@@ -91,8 +91,16 @@ export const components = {
     }
 
     async function renderTable(data) {
+      const tableContainer = document.getElementById("components-table-container");
       if (!data || data.length === 0) {
-        tableContainer.innerHTML = "<p>Нет данных для этого типа компонентов.</p>";
+        tableContainer.innerHTML = `
+          <div class="table-empty">
+            <i class="fas fa-table"></i>
+            <h3>Нет данных</h3>
+            <p>Для типа компонентов <strong>${currentType || "—"}</strong> записей не найдено.</p>
+            <button class="btn btn-primary" onclick="window.app.navigateTo('parsing')">Перейти к парсингу</button>
+          </div>
+        `;
         return;
       }
 
@@ -115,13 +123,15 @@ export const components = {
       }
 
       const headers = ["Название", "Модель", "Цена (₽)", "Δ цена", "Балл", "Benefit", "Δ benefit", "Сокет", "Действие"];
-      let html = `<table class="data-table"><thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>`;
+      let html = `<div class="table-wrap"><table class="data-table"><thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>`;
 
       for (const item of data) {
         const d = deltas[item.product_id] || { priceDelta: 0, benefitDelta: 0 };
         const priceDeltaHtml = d.priceDelta !== 0
           ? `<span class="delta ${d.priceDelta > 0 ? 'delta-up' : 'delta-down'}">${d.priceDelta > 0 ? '+' : ''}${Math.round(d.priceDelta)}</span>`
           : `<span class="delta delta-neutral">—</span>`;
+        const benefitVal = item.benefit || 0;
+        const benefitBadgeClass = benefitVal > 2 ? "benefit-badge-high" : benefitVal > 0.5 ? "benefit-badge-med" : "benefit-badge-low";
         const benefitDeltaHtml = d.benefitDelta !== 0
           ? `<span class="delta ${d.benefitDelta > 0 ? 'delta-up' : 'delta-down'}">${d.benefitDelta > 0 ? '+' : ''}${d.benefitDelta.toFixed(4)}</span>`
           : `<span class="delta delta-neutral">—</span>`;
@@ -130,17 +140,17 @@ export const components = {
           <tr>
             <td>${item.product_name || "—"}</td>
             <td>${item.component_name || "—"}</td>
-            <td>${window.app.formatPrice(item.product_price)}</td>
+            <td class="price">${window.app.formatPrice(item.product_price)}</td>
             <td>${priceDeltaHtml}</td>
             <td>${item.score ? Math.round(item.score) : "—"}</td>
-            <td>${item.benefit ? item.benefit.toFixed(4) : "—"}</td>
+            <td><span class="benefit-badge ${benefitBadgeClass}">${benefitVal.toFixed(4)}</span></td>
             <td>${benefitDeltaHtml}</td>
             <td>${item.socket || "—"}</td>
             <td><button class="btn btn-secondary btn-sm" onclick="viewComponent('${currentType}', ${item.product_id})">Подробнее</button></td>
           </tr>
         `;
       }
-      html += "</tbody></table>";
+      html += "</tbody></table></div>";
       tableContainer.innerHTML = html;
     }
 

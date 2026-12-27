@@ -77,17 +77,17 @@ export const summary = {
       const order = ["CPU", "GPU", "Motherboard", "RAM", "Storage", "PSU", "Case", "Cooler"];
       cards.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
 
-      let html = "<div class=\"grid grid-cols-4\">";
+      let html = "<div class=\"grid grid-cols-3\">";
       for (const card of cards) {
         const priceDeltaHtml = card.priceDelta !== 0
           ? `<span class="delta ${card.priceDelta > 0 ? 'delta-up' : 'delta-down'}">Δ ${card.priceDelta > 0 ? '+' : ''}${Math.round(card.priceDelta)}</span>`
-          : `<span class="delta delta-neutral">Δ —</span>`;
+          : `<span class="delta delta-neutral">—</span>`;
         const scoreDeltaHtml = card.scoreDelta !== 0
           ? `<span class="delta ${card.scoreDelta > 0 ? 'delta-up' : 'delta-down'}">Δ ${card.scoreDelta > 0 ? '+' : ''}${Math.round(card.scoreDelta)}</span>`
-          : `<span class="delta delta-neutral">Δ —</span>`;
+          : `<span class="delta delta-neutral">—</span>`;
         const benefitDeltaHtml = card.benefitDelta !== 0
           ? `<span class="delta ${card.benefitDelta > 0 ? 'delta-up' : 'delta-down'}">Δ ${card.benefitDelta > 0 ? '+' : ''}${card.benefitDelta.toFixed(4)}</span>`
-          : `<span class="delta delta-neutral">Δ —</span>`;
+          : `<span class="delta delta-neutral">—</span>`;
 
         html += `
           <div class="card">

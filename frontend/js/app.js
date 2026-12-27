@@ -52,11 +52,21 @@ const parsingStatusEls = {
 function setParsingStatus(type, status) {
   const el = parsingStatusEls[type];
   if (!el) return;
-  el.textContent = status;
   el.className = "parsing-value";
-  if (status === "idle") el.classList.add("idle");
-  else if (status === "running") el.classList.add("running");
-  else if (status === "error") el.classList.add("error");
+  // Статусы на русском с цветными точками-индикаторами
+  if (status === "idle") {
+    el.innerHTML = '<span class="status-dot status-idle"></span> Ожидание';
+    el.classList.add("idle");
+  } else if (status === "running") {
+    el.innerHTML = '<span class="status-dot status-running"></span> В процессе...';
+    el.classList.add("running");
+  } else if (status === "error") {
+    el.innerHTML = '<span class="status-dot status-error"></span> Ошибка';
+    el.classList.add("error");
+  } else {
+    el.textContent = status;
+    el.classList.add("idle");
+  }
 }
 
 function showQuickStatus(message, type = "info") {

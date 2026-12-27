@@ -14,9 +14,15 @@ export const parsing = {
         <div class="card">
           <h3>PassMark бенчмарк</h3>
           <p>Обновление скоров CPU и GPU</p>
-          <div style="margin-bottom: 1rem;">
-            <label><input type="checkbox" id="cb-cpu" checked> CPU</label>
-            <label style="margin-left: 1rem;"><input type="checkbox" id="cb-gpu" checked> GPU</label>
+          <div style="margin-bottom: 1rem; display: flex; gap: 1.5rem; flex-wrap: wrap;">
+            <label class="checkbox-item" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+              <input type="checkbox" id="cb-cpu" checked style="accent-color: var(--accent); width: 1rem; height: 1rem; flex-shrink: 0;">
+              <span>CPU</span>
+            </label>
+            <label class="checkbox-item" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+              <input type="checkbox" id="cb-gpu" checked style="accent-color: var(--accent); width: 1rem; height: 1rem; flex-shrink: 0;">
+              <span>GPU</span>
+            </label>
           </div>
           <button class="btn btn-primary" id="btn-passmark"><i class="fas fa-chart-bar"></i> Обновить PassMark</button>
           <div id="passmark-status" style="margin-top: 1rem;"></div>
