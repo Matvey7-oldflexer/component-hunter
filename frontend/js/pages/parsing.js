@@ -11,8 +11,10 @@ export const parsing = {
         <div class="card">
           <h3><i class="fas fa-download"></i> DNS-Shop парсер</h3>
           <p>Парсинг товаров с DNS-Shop.ru</p>
-          <button class="btn btn-secondary" id="btn-dns"><i class="fas fa-download"></i> Запустить DNS парсинг</button>
-          <div id="dns-status" style="margin-top: 1rem;"></div>
+          <div style="margin-top: auto;">
+            <button class="btn btn-secondary" id="btn-dns"><i class="fas fa-download"></i> Запустить DNS парсинг</button>
+            <div id="dns-status" style="margin-top: 1rem;"></div>
+          </div>
         </div>
         <div class="card">
           <h3><i class="fas fa-chart-bar"></i> PassMark бенчмарк</h3>
@@ -27,14 +29,18 @@ export const parsing = {
               <span>GPU</span>
             </label>
           </div>
-          <button class="btn btn-secondary" id="btn-passmark"><i class="fas fa-chart-bar"></i> Обновить PassMark</button>
-          <div id="passmark-status" style="margin-top: 1rem;"></div>
+          <div style="margin-top: auto;">
+            <button class="btn btn-secondary" id="btn-passmark"><i class="fas fa-chart-bar"></i> Обновить PassMark</button>
+            <div id="passmark-status" style="margin-top: 1rem;"></div>
+          </div>
         </div>
         <div class="card">
           <h3><i class="fas fa-calculator"></i> Пересчёт баллов</h3>
           <p>Пересчёт Benefit для всех компонентов</p>
-          <button class="btn btn-secondary" id="btn-recalc"><i class="fas fa-calculator"></i> Запустить пересчёт</button>
-          <div id="recalc-status" style="margin-top: 1rem;"></div>
+          <div style="margin-top: auto;">
+            <button class="btn btn-secondary" id="btn-recalc"><i class="fas fa-calculator"></i> Запустить пересчёт</button>
+            <div id="recalc-status" style="margin-top: 1rem;"></div>
+          </div>
         </div>
       </div>
       <div class="card" style="margin-top: 1rem;">
@@ -43,7 +49,7 @@ export const parsing = {
         </div>
         <div style="margin-top: 1rem;">
           <p style="font-size: 0.85rem; color: var(--text-secondary);">DNS → PassMark → Пересчёт баллов</p>
-          <button class="btn btn-success" id="btn-full-cycle"><i class="fas fa-sync-alt"></i> Запустить полный цикл</button>
+          <button class="btn btn-success btn-sm" id="btn-full-cycle"><i class="fas fa-sync-alt"></i> Запустить полный цикл</button>
           <div id="full-cycle-status" style="margin-top: 1rem;"></div>
         </div>
       </div>
