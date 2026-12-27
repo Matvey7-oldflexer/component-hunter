@@ -31,7 +31,7 @@ Component Hunter — инструмент для автоматического 
 | **Case** | `CaseComponent` | Да (формула) | Форм-фактор, длина GPU, высота кулера, вентиляторы |
 | **Cooler** | `CoolerComponent` | Да (формула) | TDP, тип охлаждения, шум |
 
-*CPU и GPU скоры берутся из PassMark. Остальные типы рассчитываются по формулам в `dnsight/workers/saver.py`.*
+*CPU и GPU скоры берутся из PassMark. Остальные типы рассчитываются по формулам в `component_hunter/workers/saver.py`.*
 
 ## Технологии
 
@@ -81,7 +81,7 @@ component-hunter/
 │       ├── api.js           # API клиент
 │       ├── app.js           # Основное приложение, навигация
 │       └── pages/           # 16 страниц (summary, components, builds, assistant, parsing, tables, changelog, settings, heatmaps, analytics, graphs, product-status, selection, forms, diagnostics, queries)
-├── dnsight/                 # Основной пакет (бизнес-логика, без Streamlit)
+├── component_hunter/                 # Основной пакет (бизнес-логика, без Streamlit)
 │   ├── config/              # Конфигурация (settings.py, attributes.py, colors.py)
 │   ├── components/          # Компоненты (CPU, GPU, Motherboard, RAM, PSU, Storage, Case, Cooler)
 │   ├── core/                # БД, модели, метрики, логирование (с ротацией)
@@ -137,7 +137,7 @@ component-hunter/
 
 5. Инициализировать базу данных:
    ```bash
-   python -c "from dnsight.core.database import init_db; init_db()"
+   python -c "from component_hunter.core.database import init_db; init_db()"
    ```
 
 6. Запустить парсинг DNS (пример):
@@ -147,12 +147,12 @@ component-hunter/
 
 7. Запустить обновление PassMark:
    ```bash
-   python -m dnsight.workers.update_passmark
+   python -m component_hunter.workers.update_passmark
    ```
 
 8. Запустить пересчёт скоров:
    ```bash
-   python -m dnsight.workers.recalc
+   python -m component_hunter.workers.recalc
    ```
 
 9. Запустить API сервер:
@@ -175,10 +175,10 @@ API будет доступно по адресу http://localhost:8000.
 
 ## Основные команды CLI
 
-- `python -c "from dnsight.core.database import init_db; init_db()"` — инициализация БД (создание таблиц)
+- `python -c "from component_hunter.core.database import init_db; init_db()"` — инициализация БД (создание таблиц)
 - `python run_parser.py` — запуск парсера DNS
-- `python -m dnsight.workers.update_passmark` — обновление скоров PassMark
-- `python -m dnsight.workers.recalc` — пересчёт скоров по формулам
+- `python -m component_hunter.workers.update_passmark` — обновление скоров PassMark
+- `python -m component_hunter.workers.recalc` — пересчёт скоров по формулам
 - `python scripts/recalc_mb_scores.py` — пересчёт скоров материнских плат
 - `python scripts/recalc_ram_scores.py` — пересчёт скоров памяти
 - `python scripts/recalc_psu_scores.py` — пересчёт скоров блоков питания
@@ -191,7 +191,7 @@ API будет доступно по адресу http://localhost:8000.
 Проект включает встроенную систему автоматического бэкапа базы данных (`scripts/backup_db.py`):
 
 **Особенности:**
-- Создаёт копию `dnsight.db` с timestamp в имени (`dnsight_YYYYMMDD_HHMMSS_mmmmmm.db`)
+- Создаёт копию `component_hunter.db` с timestamp в имени (`component_hunter_YYYYMMDD_HHMMSS_mmmmmm.db`)
 - Проверяет целостность БД перед бэкапом (`PRAGMA integrity_check`)
 - Ротация: хранит только **последние 3 бэкапа**, старые удаляются автоматически
 - Уникальные имена файлов с микросекундами — исключены коллизии при быстром запуске
