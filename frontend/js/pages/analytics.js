@@ -105,8 +105,8 @@ export const analytics = {
             datasets: [{
               label: "Средняя цена (₽)",
               data: priceData,
-              borderColor: "#00d26a",
-              backgroundColor: "rgba(0, 210, 106, 0.1)",
+              borderColor: "#10B981",
+              backgroundColor: "rgba(16, 185, 129, 0.1)",
               fill: true,
               tension: 0.4,
               pointRadius: 2,
@@ -117,8 +117,8 @@ export const analytics = {
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-              y: { grid: { color: "rgba(255,255,255,0.05)" }, ticks: { color: "#888" } },
-              x: { grid: { display: false }, ticks: { color: "#888", maxRotation: 45 } },
+              y: { grid: { color: "rgba(255,255,255,0.05)" }, ticks: { color: "#9CA3AF" } },
+              x: { grid: { display: false }, ticks: { color: "#9CA3AF", maxRotation: 45 } },
             },
           },
         });
@@ -134,8 +134,8 @@ export const analytics = {
             datasets: [{
               label: "Средний Benefit",
               data: benefitData,
-              borderColor: "#38bdf8",
-              backgroundColor: "rgba(56, 189, 248, 0.1)",
+              borderColor: "#3B82F6",
+              backgroundColor: "rgba(59, 130, 246, 0.1)",
               fill: true,
               tension: 0.4,
               pointRadius: 2,
@@ -146,8 +146,8 @@ export const analytics = {
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-              y: { grid: { color: "rgba(255,255,255,0.05)" }, ticks: { color: "#888" } },
-              x: { grid: { display: false }, ticks: { color: "#888", maxRotation: 45 } },
+              y: { grid: { color: "rgba(255,255,255,0.05)" }, ticks: { color: "#9CA3AF" } },
+              x: { grid: { display: false }, ticks: { color: "#9CA3AF", maxRotation: 45 } },
             },
           },
         });
@@ -187,8 +187,8 @@ async function drawCharts(api) {
         datasets: [{
           label: "Средняя цена (₽)",
           data: typeOrder.filter((t) => pricesByType[t] > 0).map((t) => Math.round(pricesByType[t])),
-          backgroundColor: "rgba(0, 210, 106, 0.7)",
-          borderColor: "#00D26A",
+          backgroundColor: "rgba(16, 185, 129, 0.7)",
+          borderColor: "#10B981",
           borderWidth: 1,
         }],
       },
@@ -196,8 +196,8 @@ async function drawCharts(api) {
         responsive: true,
         plugins: { legend: { display: false } },
         scales: {
-          y: { beginAtZero: true, title: { display: true, text: "₽" } },
-          x: { title: { display: true, text: "Тип компонента" } },
+          y: { beginAtZero: true, title: { display: true, text: "₽" }, ticks: { color: "#9CA3AF" }, grid: { color: "rgba(255,255,255,0.05)" } },
+          x: { title: { display: true, text: "Тип компонента" }, ticks: { color: "#9CA3AF" }, grid: { display: false } },
         },
       },
     });
@@ -212,8 +212,8 @@ async function drawCharts(api) {
         datasets: [{
           label: "Средний Benefit",
           data: typeOrder.filter((t) => benefitsByType[t] > 0).map((t) => benefitsByType[t].toFixed(2)),
-          backgroundColor: "rgba(56, 189, 248, 0.7)",
-          borderColor: "#38bdf8",
+          backgroundColor: "rgba(59, 130, 246, 0.7)",
+          borderColor: "#3B82F6",
           borderWidth: 1,
         }],
       },
@@ -221,8 +221,8 @@ async function drawCharts(api) {
         responsive: true,
         plugins: { legend: { display: false } },
         scales: {
-          y: { beginAtZero: true, title: { display: true, text: "Benefit" } },
-          x: { title: { display: true, text: "Тип компонента" } },
+          y: { beginAtZero: true, title: { display: true, text: "Benefit" }, ticks: { color: "#9CA3AF" }, grid: { color: "rgba(255,255,255,0.05)" } },
+          x: { title: { display: true, text: "Тип компонента" }, ticks: { color: "#9CA3AF" }, grid: { display: false } },
         },
       },
     });
@@ -242,8 +242,8 @@ async function drawCharts(api) {
           datasets: [{
             label: "Цена CPU (₽)",
             data: cpuComponents.map((c) => c.product_price),
-            borderColor: "#00D26A",
-            backgroundColor: "rgba(0, 210, 106, 0.1)",
+            borderColor: "#10B981",
+            backgroundColor: "rgba(16, 185, 129, 0.1)",
             fill: false,
             tension: 0.4,
             pointRadius: 2,
@@ -253,8 +253,8 @@ async function drawCharts(api) {
           responsive: true,
           plugins: { legend: { display: false } },
           scales: {
-            y: { beginAtZero: true, title: { display: true, text: "Цена (₽)" } },
-            x: { title: { display: true, text: "Модель (от дешёвой к дорогой)" } },
+            y: { beginAtZero: true, title: { display: true, text: "Цена (₽)" }, ticks: { color: "#9CA3AF" }, grid: { color: "rgba(255,255,255,0.05)" } },
+            x: { title: { display: true, text: "Модель (от дешёвой к дорогой)" }, ticks: { color: "#9CA3AF" }, grid: { display: false } },
           },
         },
       });

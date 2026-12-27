@@ -26,7 +26,7 @@ export const diagnostics = {
 
     try {
       const data = await api.getSystemDiagnostics();
-      document.getElementById("timestamp").textContent = data.timestamp || "—";
+      document.getElementById("timestamp").textContent = data.timestamp ? formatDateTime(data.timestamp) : "—";
 
       // Database
       const dbEl = document.getElementById("db-status");
@@ -75,3 +75,24 @@ export const diagnostics = {
 };
 
 window.app.pages.diagnostics = diagnostics;
+
+/**
+ * Форматировать ISO-дату в человеческий вид: 27 декабря 2026, 14:32:23 (МСК)
+ */
+function formatDateTime(isoString) {
+  try {
+    const d = new Date(isoString);
+    if (isNaN(d.getTime())) return isoString;
+    return d.toLocaleString("ru-RU", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      timeZone: "Europe/Moscow",
+    });
+  } catch (e) {
+    return isoString;
+  }
+}
