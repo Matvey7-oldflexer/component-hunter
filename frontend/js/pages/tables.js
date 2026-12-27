@@ -71,17 +71,32 @@ export const tables = {
     }
 
     function renderTable(rows) {
+      const dataEl = document.getElementById("tables-data");
       if (!rows || rows.length === 0) {
-        data.innerHTML = "<p>Нет данных.</p>";
+        dataEl.innerHTML = `
+          <div class="table-empty">
+            <i class="fas fa-database"></i>
+            <h3>Нет данных</h3>
+            <p>В таблице <strong>${currentTable || "—"}</strong> пока нет записей.</p>
+          </div>
+        `;
         return;
       }
       const cols = Object.keys(rows[0]);
-      let html = `<table><thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>`;
+      let html = `<div class="table-wrap"><table><thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>`;
       for (const row of rows) {
-        html += `<tr>${cols.map((c) => `<td>${row[c] !== null ? row[c] : "—"}</td>`).join("")}</tr>`;
+        html += `<tr>${cols.map((c) => {
+          let val = row[c] !== null ? row[c] : "—";
+          // Benefit бейдж для числовых полей benefit
+          if (c === "benefit" && typeof val === "number") {
+            const badgeClass = val > 2 ? "benefit-badge-high" : val > 0.5 ? "benefit-badge-med" : "benefit-badge-low";
+            val = `<span class="benefit-badge ${badgeClass}">${val.toFixed(4)}</span>`;
+          }
+          return `<td>${val}</td>`;
+        }).join("")}</tr>`;
       }
-      html += "</tbody></table>";
-      data.innerHTML = html;
+      html += "</tbody></table></div>";
+      dataEl.innerHTML = html;
     }
 
     loadTables();
