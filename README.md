@@ -44,6 +44,7 @@ DNSight — инструмент для автоматического сбор�
 - Шрифты и иконки: self-hosted (Inter variable, Font Awesome 6.7.2 Free) — без внешних CDN, см. `static/vendor/`
 - Планировщик: APScheduler (объявлен, не используется без сервера)
 - Методология разработки: Spec-Driven Development (SDD) — спецификации фич хранятся в `docs/`
+- **Docker не используется** — развёртывание только через uvicorn
 
 ## Структура проекта
 
@@ -54,17 +55,24 @@ component-hunter/
 │   ├── main.py              # Точка входа FastAPI
 │   ├── api/                 # REST API роутеры
 │   │   ├── __init__.py
-│   │   ├── components.py    # Компоненты
-│   │   ├── builds.py        # Сборки
 │   │   ├── assistant.py     # Ассистент сборки
-│   │   ├── parsing.py       # Парсинг и пересчёт
-│   │   ├── tables.py        # Таблицы БД
-│   │   ├── change_log.py    # Аудит-лог
-│   │   ├── settings.py      # Настройки
-│   │   └── queries.py       # Запросы к данным
+│   │   ├── analytics.py     # Аналитика (KPI-карточки)
+│   │   ├── builds.py        # Сохранённые сборки
+│   │   ├── change_log.py    # История изменений
+│   │   ├── components.py    # Компоненты (с пагинацией)
+│   │   ├── diagnostics.py   # Диагностика БД, диск, метрики, health check
+│   │   ├── forms.py         # Формы (GET/POST)
+│   │   ├── graphs.py        # Данные для графиков
+│   │   ├── heatmaps.py      # Тепловые карты совместимости
+│   │   ├── parsing.py       # Парсинг, пересчёт, full-cycle
+│   │   ├── product_status.py# Управление статусом товаров
+│   │   ├── queries.py       # Таблицы компонентов
+│   │   ├── selection.py     # Подбор компонентов по типу
+│   │   └── settings.py      # Настройки, категории DNS/PassMark
+│   ├── celery.py            # Celery приложение (фонывые задачи)
 │   ├── services/            # Бизнес-логика для API
 │   ├── static/              # Статические файлы (CSS, JS, img)
-│   └── templates/           # HTML шаблоны
+│   └── tasks/               # Celery задачи (parsing.py)
 ├── frontend/                # HTML/JS фронтенд
 │   ├── index.html           # Главная страница
 │   ├── css/
@@ -72,16 +80,15 @@ component-hunter/
 │   └── js/
 │       ├── api.js           # API клиент
 │       ├── app.js           # Основное приложение, навигация
-│       └── pages/           # Страницы (summary, components, builds, assistant, parsing, tables, changelog, settings)
-├── dnsight/                 # Основной пакет
+│       └── pages/           # 16 страниц (summary, components, builds, assistant, parsing, tables, changelog, settings, heatmaps, analytics, graphs, product-status, selection, forms, diagnostics, queries)
+├── dnsight/                 # Основной пакет (бизнес-логика, без Streamlit)
 │   ├── config/              # Конфигурация (settings.py, attributes.py, colors.py)
-│   ├── calculators/         # Нормализация и расчёт benefit
 │   ├── components/          # Компоненты (CPU, GPU, Motherboard, RAM, PSU, Storage, Case, Cooler)
-│   ├── core/                # БД, модели, логирование
+│   ├── core/                # БД, модели, метрики, логирование (с ротацией)
 │   ├── parsers/             # DNS и PassMark парсеры
 │   ├── services/            # Сервисы (component_service, compatibility, heatmap_service)
 │   ├── assistants/          # Ассистент сборки ПК (build_assistant.py)
-│   ├── utils/               # Утилиты (chrome_version.py, queries.py — запросы к БД)
+│   ├── utils/               # Утилиты (chrome_version.py)
 │   └── workers/             # Фоновые задачи (recalc, saver, update_passmark)
 ├── scripts/                 # Вспомогательные скрипты
 │   ├── backup_db.py         # Бэкап БД с ротацией (3 шт.) и integrity check
@@ -90,13 +97,17 @@ component-hunter/
 │   ├── recalc_psu_scores.py # Пересчёт скоров блоков питания
 │   ├── recalc_benefit_for_types.py # Пересчёт Benefit
 │   └── ...                  # Остальные аналитические скрипты
-├── docs/                    # Документация (PROJECT_VISION, PBS, WBS, ROADMAP, ARCHITECTURE, SDD, спецификации фич)
+├── docs/                    # Документация (ARCHITECTURE, API, ROADMAP, WBS, PBS, SDD, BUG_AUDIT, spec_*)
 ├── migrations/              # Миграции Alembic
-├── logs/                    # Логи парсинга
+├── logs/                    # Логи приложения (с ротацией, до 5 файлов по 10 МБ)
 ├── backups/                 # Бэкапы БД (автоматические, последние 3)
+├── static/                  # Статические ресурсы (CSS, шрифты, изображения)
 ├── requirements.txt
 ├── alembic.ini              # Конфигурация Alembic
 ├── run_parser.py            # Точка входа для парсинга DNS
+├── Dockerfile               # Сохранён в репозитории, но не используется (Docker отменён)
+├── docker-compose.yml       # Сохранён в репозитории, но не используется (Docker отменён)
+├── .github/workflows/       # CI/CD (GitHub Actions)
 ├── CHANGELOG.md             # История изменений
 ├── CONTRIBUTING.md          # Руководство для контрибьюторов
 ├── LICENSE                  # Apache License 2.0
@@ -151,9 +162,18 @@ component-hunter/
    uvicorn app.main:app --reload
    ```
 
-API будет доступно по адресу http://localhost:8000.
-Документация API: http://localhost:8000/docs
+API будет доступно по адресу http://localhost:8000.  
+Документация API (Swagger UI): http://localhost:8000/docs  
 Фронтенд: http://localhost:8000/frontend/
+
+**Метрики и мониторинг API:**
+- `GET /api/diagnostics/health/db` — проверка подключения к БД
+- `GET /api/diagnostics/metrics` — метрики API (запросы, время ответа, ошибки)
+- `GET /api/diagnostics/` — общая диагностика системы
+- Логи API запросов пишутся в `logs/api_access.log` с ротацией (до 5 файлов по 10 МБ)
+
+**Фоновые задачи (Celery + Redis):**
+Задачи парсинга, пересчёта скоров и full-cycle выполняются через Celery с Redis брокером (`redis://localhost:6379/0`). Если Redis недоступен, используется fallback на `BackgroundTasks`.
 
 ## Основные команды CLI
 
@@ -244,7 +264,7 @@ python scripts/backup_db.py --vacuum
 ```bash
 pytest tests/
 ```
-На данный момент: 883 теста, все проходят.
+На данный момент: 591 теста, все проходят.
 
 ## Планы по развитию
 
@@ -260,7 +280,7 @@ pytest tests/
 
 ### Исключено из плана (по решению пользователя)
 
-Поддержка UserBenchmark и 3DMark, экспорт сборок в PDF/JSON, Telegram-бот, миграция на PostgreSQL, APScheduler, Docker, pre-commit хуки — см. раздел «Исключено» в [docs/ROADMAP.md](docs/ROADMAP.md).
+Поддержка UserBenchmark и 3DMark, экспорт сборок в PDF/JSON, Telegram-бот, миграция на PostgreSQL, APScheduler, pre-commit хуки — см. раздел «Исключено» в [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Лицензия
 
