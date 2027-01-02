@@ -4,7 +4,7 @@
 """
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 from sqlalchemy.orm import Session
 
@@ -18,7 +18,7 @@ from component_hunter.components.ram import RAMComponent
 from component_hunter.config.settings import ComponentType
 
 
-class Severity(str, Enum):
+class Severity(StrEnum):
     """Уровень серьёзности нарушения совместимости."""
 
     CRITICAL = "critical"

@@ -6,6 +6,13 @@ import sys
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+try:
+    import winreg
+except ImportError:
+    winreg = None
+
+import pytest
+
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from component_hunter.utils.chrome_version import detect_chrome_version, is_chrome_installed
@@ -24,6 +31,7 @@ class TestDetectChromeVersion:
             # Chrome может не быть установлен в тестовой среде
             pass
 
+    @pytest.mark.skipif(sys.platform != "win32", reason="Требуется Windows реестр")
     def test_detect_chrome_version_raises_runtime_error_when_no_chrome(self):
         """Выбрасывает RuntimeError когда Chrome не найден."""
         with (
@@ -57,6 +65,7 @@ class TestDetectChromeVersion:
 class TestDetectChromeVersionExtended:
     """Дополнительные тесты для detect_chrome_version."""
 
+    @pytest.mark.skipif(sys.platform != "win32", reason="Требуется Windows реестр")
     def test_detect_via_subprocess_version(self):
         """Обнаружение через subprocess --version."""
         with (
@@ -71,6 +80,7 @@ class TestDetectChromeVersionExtended:
             version = detect_chrome_version()
             assert version == 125
 
+    @pytest.mark.skipif(sys.platform != "win32", reason="Требуется Windows реестр")
     def test_detect_via_chrome_exe_path(self):
         """Обнаружение через путь к chrome.exe."""
         with (
@@ -99,6 +109,7 @@ class TestDetectChromeVersionExtended:
             version = detect_chrome_version()
             assert version == 130
 
+    @pytest.mark.skipif(sys.platform != "win32", reason="Требуется Windows реестр")
     def test_detect_all_methods_fail_raises_runtime_error(self):
         """Все методы не удались - RuntimeError."""
         with (
@@ -113,6 +124,7 @@ class TestDetectChromeVersionExtended:
             except RuntimeError:
                 pass
 
+    @pytest.mark.skipif(sys.platform != "win32", reason="Требуется Windows реестр")
     def test_detect_via_hklm_registry(self):
         """Обнаружение через HKLM реестр (когда HKCU падает)."""
         import winreg

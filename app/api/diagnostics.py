@@ -7,11 +7,11 @@ from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
 from sqlalchemy import text
+from sqlalchemy.orm import Session
 
 from component_hunter.core.database import SessionLocal
-from component_hunter.core.models import Product, ProductType, Model, ChangeLog
+from component_hunter.core.models import ChangeLog, Model, Product, ProductType
 
 router = APIRouter()
 

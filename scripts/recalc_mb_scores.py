@@ -4,7 +4,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from component_hunter.core.database import get_db
-from component_hunter.core.models import ProductType, Product, Model, ModelScore, AttributeValue
+from component_hunter.core.models import (
+    AttributeValue,
+    Model,
+    ModelScore,
+    Product,
+    ProductType,
+)
 from component_hunter.workers.saver import calculate_motherboard_score
 
 db = get_db()

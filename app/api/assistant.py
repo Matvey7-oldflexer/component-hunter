@@ -5,12 +5,16 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from component_hunter.core.database import SessionLocal
-from component_hunter.core.models import Product, AssistantState
-from component_hunter.assistants.build_assistant import BuildAssistant, BuildStep, RECOMMENDED_STEPS
+from component_hunter.assistants.build_assistant import (
+    RECOMMENDED_STEPS,
+    BuildAssistant,
+    BuildStep,
+)
 from component_hunter.config.settings import ComponentType
-from component_hunter.services.component_service import ComponentService
+from component_hunter.core.database import SessionLocal
 from component_hunter.core.metrics import get_last_price
+from component_hunter.core.models import AssistantState, Product
+from component_hunter.services.component_service import ComponentService
 
 router = APIRouter()
 

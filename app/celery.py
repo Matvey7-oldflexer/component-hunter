@@ -5,6 +5,7 @@
 """
 
 import os
+
 from celery import Celery
 
 # Redis URL из переменной окружения или значение по умолчанию

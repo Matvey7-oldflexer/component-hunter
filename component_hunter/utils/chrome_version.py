@@ -7,7 +7,10 @@ import re
 import shutil
 import subprocess
 import sys
-import winreg
+try:
+    import winreg
+except ImportError:
+    winreg = None
 
 logger = logging.getLogger(__name__)
 

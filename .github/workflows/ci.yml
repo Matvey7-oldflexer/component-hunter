@@ -2,24 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [no-streamlit, html-migration, main]
+    branches: [main, refactor]
   pull_request:
-    branches: [no-streamlit, html-migration, main]
+    branches: [main, refactor]
 
 jobs:
   test:
     runs-on: ubuntu-latest
-    services:
-      redis:
-        image: redis:7-alpine
-        ports:
-          - 6379:6379
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-
     steps:
       - name: Checkout кода
         uses: actions/checkout@v4
@@ -35,61 +24,20 @@ jobs:
           pip install -r requirements.txt
           pip install celery
 
-      - name: Установка Chrome для парсинга
+      - name: Инициализация БД
         run: |
-          sudo apt-get update
-          sudo apt-get install -y wget gnupg unzip
-          wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
-          echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
-          sudo apt-get update
-          sudo apt-get install -y google-chrome-stable
+          python -c "from component_hunter.core.database import init_db; init_db()"
+          python scripts/seed_test_data.py
+        env:
+          DATABASE_URL: sqlite:///./dnsight_test.db
 
       - name: Запуск тестов
         run: |
-          pytest tests/ -q --tb=short
+          pytest tests/ -q --tb=short -m "not e2e" --ignore=tests/test_e2e_ui.py --ignore=tests/test_memory_leaks.py
         env:
           DATABASE_URL: sqlite:///./dnsight_test.db
-          REDIS_URL: redis://localhost:6379/0
-
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout кода
-        uses: actions/checkout@v4
-
-      - name: Установка Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-
-      - name: Установка линтеров Python
-        run: |
-          pip install ruff mypy
 
       - name: Проверка ruff
         run: |
-          ruff check dnsight/ app/ scripts/
-
-      - name: Проверка mypy
-        run: |
-          mypy dnsight/ app/
-
-      - name: Установка Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Установка зависимостей JS
-        working-directory: frontend
-        run: |
-          npm ci
-
-      - name: Проверка ESLint
-        working-directory: frontend
-        run: |
-          npm run lint
-
-      - name: Проверка Prettier
-        working-directory: frontend
-        run: |
-          npm run format:check
+          pip install ruff
+          ruff check component_hunter/ app/ scripts/

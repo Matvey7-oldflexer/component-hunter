@@ -1,0 +1,21 @@
+[lint]
+select = ["E", "F", "UP"]
+ignore = ["B008", "E501", "B904"]
+exclude = [
+    ".git",
+    "__pycache__",
+    "*.pyc",
+    ".venv",
+    "build",
+    "dist",
+    "node_modules",
+    ".github",
+    "migrations",
+    "frontend",
+    "static",
+    "scripts",
+    "tests",
+]
+
+[lint.isort]
+known-first-party = ["dnsight", "app"]

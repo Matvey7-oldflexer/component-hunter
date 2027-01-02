@@ -4,8 +4,13 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from component_hunter.core.database import SessionLocal, get_setting, set_setting, Setting
 from component_hunter.config.settings import DNS_CATEGORIES, PASSMARK_CATEGORIES
+from component_hunter.core.database import (
+    SessionLocal,
+    Setting,
+    get_setting,
+    set_setting,
+)
 from component_hunter.core.schemas import SettingUpdate
 
 router = APIRouter()

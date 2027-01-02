@@ -5,7 +5,7 @@ import warnings
 from sqlalchemy import and_, func, select
 from sqlalchemy.orm import Session
 
-from component_hunter.components import COMPONENT_REGISTRY, get_component_class
+from component_hunter.components import get_component_class
 from component_hunter.config.attributes import ATTR_MODEL
 from component_hunter.config.settings import COMPONENT_PRICE_MAX_AGE_DAYS, ComponentType
 from component_hunter.core.metrics import get_last_price, get_last_score
@@ -18,13 +18,6 @@ from component_hunter.core.models import (
     ProductType,
 )
 
-from component_hunter.components.cooler import CoolerComponent
-from component_hunter.components.cpu import CPUComponent
-from component_hunter.components.gpu import GPUComponent
-from component_hunter.components.motherboard import MotherboardComponent
-from component_hunter.components.psu import PSUComponent
-from component_hunter.components.ram import RAMComponent
-from component_hunter.components.storage import StorageComponent
 
 
 class ComponentService:
@@ -201,7 +194,7 @@ class ComponentService:
         if not models:
             return []
         model_ids = [int(m.id) for m in models]
-        scores_by_model = self._get_latest_scores_for_models(model_ids)
+        self._get_latest_scores_for_models(model_ids)
 
         products = (
             self.db.query(Product)
@@ -214,7 +207,6 @@ class ComponentService:
 
         components = []
         for model in models:
-            score = scores_by_model.get(int(model.id))
             product = product_by_model.get(int(model.id))
             attrs = attrs_by_product.get(int(product.id), {}) if product else {}
             components.append(
@@ -550,8 +542,8 @@ class ComponentService:
                         av.attribute.name
                     ] = av.raw_value
 
-            # Запрос 4: последние скоры для моделей
-            scores_by_model = self._get_latest_scores_for_models(model_ids)
+            # Запрос 4: последние скоры для modèles
+            self._get_latest_scores_for_models(model_ids)
 
             # Создать компоненты с предзагруженными атрибутами
             result = []

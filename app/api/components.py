@@ -7,10 +7,10 @@ from sqlalchemy.orm import Session
 
 from component_hunter.config.settings import ComponentType
 from component_hunter.core.database import SessionLocal
-from component_hunter.core.models import ProductType
-from component_hunter.services.component_service import ComponentService
 from component_hunter.core.metrics import get_last_price
+from component_hunter.core.models import ProductType
 from component_hunter.core.schemas import ComponentItem, ComponentListResponse
+from component_hunter.services.component_service import ComponentService
 
 router = APIRouter()
 

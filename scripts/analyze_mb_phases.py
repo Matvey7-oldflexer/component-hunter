@@ -1,13 +1,13 @@
 # scripts/analyze_mb_phases.py
-import sys
-from pathlib import Path
-from collections import defaultdict
 import re
+import sys
+from collections import defaultdict
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from component_hunter.core.database import get_db
-from component_hunter.core.models import ProductType, Product, Attribute, AttributeValue
+from component_hunter.core.models import Attribute, AttributeValue, Product, ProductType
 
 
 def extract_first_number(value: str) -> int:

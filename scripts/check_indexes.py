@@ -1,5 +1,6 @@
-from component_hunter.core.database import engine
 from sqlalchemy import inspect
+
+from component_hunter.core.database import engine
 
 inspector = inspect(engine)
 for table in ['products', 'models', 'model_scores', 'attribute_values', 'price_history', 'benefit_history']:

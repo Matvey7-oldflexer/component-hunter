@@ -1,6 +1,5 @@
 # saver.py
 import re
-import threading
 from datetime import UTC, datetime
 
 from sqlalchemy.orm import Session
