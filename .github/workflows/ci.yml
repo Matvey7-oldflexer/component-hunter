@@ -27,6 +27,7 @@ jobs:
       - name: Инициализация БД
         run: |
           python -c "from component_hunter.core.database import init_db; init_db()"
+          python scripts/seed_test_data.py
         env:
           DATABASE_URL: sqlite:///./dnsight_test.db
 
