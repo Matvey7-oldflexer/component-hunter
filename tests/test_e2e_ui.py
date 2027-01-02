@@ -17,6 +17,25 @@ BASE_URL = "http://localhost:8000"
 FRONTEND_URL = BASE_URL
 
 
+def _server_available() -> bool:
+    import socket
+    from urllib.parse import urlparse
+
+    try:
+        parsed = urlparse(BASE_URL)
+        with socket.create_connection((parsed.hostname, parsed.port), timeout=1):
+            return True
+    except OSError:
+        return False
+
+
+if not _server_available():
+    pytest.skip(
+        f"E2E-тесты требуют запущенного uvicorn-сервера на {BASE_URL}",
+        allow_module_level=True,
+    )
+
+
 @pytest.fixture(scope="function")
 def driver():
     options = Options()

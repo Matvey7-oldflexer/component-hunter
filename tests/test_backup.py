@@ -72,8 +72,7 @@ class TestBackupSystem:
         assert len(parts) >= 4
         assert parts[0] == "component"
         assert parts[1] == "hunter"
-        assert len(parts[1]) == 8
-        assert len(parts[2]) == 6
+        assert len(parts[2]) == 8
         assert len(parts[3]) == 6
 
     def test_backup_rotation_keeps_max(self):
