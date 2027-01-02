@@ -68,11 +68,11 @@ jobs:
 
       - name: Проверка ruff
         run: |
-          ruff check dnsight/ app/ scripts/
+          ruff check component_hunter/ app/ scripts/
 
       - name: Проверка mypy
         run: |
-          mypy dnsight/ app/
+          mypy component_hunter/ app/
 
       - name: Установка Node.js
         uses: actions/setup-node@v4
