@@ -1,10 +1,11 @@
 # scripts/list_mb_attributes.py
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from component_hunter.core.database import get_db
-from component_hunter.core.models import ProductType, Product, Attribute, AttributeValue
+from component_hunter.core.models import AttributeValue, Product, ProductType
 
 db = get_db()
 mb_type = db.query(ProductType).filter_by(name="Motherboard").first()

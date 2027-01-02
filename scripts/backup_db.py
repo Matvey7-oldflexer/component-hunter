@@ -5,10 +5,9 @@
 """
 
 import argparse
-import shutil
-import os
-import sqlite3
 import logging
+import shutil
+import sqlite3
 from datetime import datetime
 from pathlib import Path
 

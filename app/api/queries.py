@@ -5,10 +5,14 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from component_hunter.core.database import SessionLocal
-from component_hunter.core.models import AttributeValue, Model, Product, ProductType
-from component_hunter.core.metrics import get_last_benefit, get_last_price, get_last_score
 from component_hunter.config.attributes import ATTR_MODEL
+from component_hunter.core.database import SessionLocal
+from component_hunter.core.metrics import (
+    get_last_benefit,
+    get_last_price,
+    get_last_score,
+)
+from component_hunter.core.models import AttributeValue, Model, Product, ProductType
 
 router = APIRouter()
 

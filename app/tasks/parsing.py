@@ -6,23 +6,20 @@
 Статус задач отслеживается через Celery result backend (Redis).
 Прогресс задач обновляется через self.update_state().
 """
-import uuid
-from typing import Any, Optional
+from typing import Any
 
-from component_hunter.config.settings import DNS_CATEGORIES, CATEGORY_MAPPING
+from app.celery import celery_app
+from component_hunter.config.settings import CATEGORY_MAPPING, DNS_CATEGORIES
 from component_hunter.core.database import SessionLocal, get_setting_json
 from component_hunter.core.logging import get_logger
 from component_hunter.parsers.dns import DNSParser
-from component_hunter.parsers.passmark import PassMarkParser
 from component_hunter.workers.recalc import recalculate_scores
-from component_hunter.workers.update_passmark import update_passmark_scores
 from component_hunter.workers.saver import (
-    save_product_and_attributes,
-    mark_unseen_products_inactive,
     clear_seen_products,
+    mark_unseen_products_inactive,
+    save_product_and_attributes,
 )
-
-from app.celery import celery_app
+from component_hunter.workers.update_passmark import update_passmark_scores
 
 logger = get_logger("celery_parsing", "logs/celery_parsing.log", mode="a")
 
@@ -41,8 +38,8 @@ def _update_task_state(self, task_id: str, status: str, progress: int, message: 
 
 @celery_app.task(bind=True, name="app.tasks.parsing.dns_parsing")
 def dns_parsing_task(
-    self, task_id: str, categories: Optional[list[str]] = None,
-    max_pages: int = 5, max_items: Optional[int] = 10,
+    self, task_id: str, categories: list[str] | None = None,
+    max_pages: int = 5, max_items: int | None = 10,
 ) -> dict[str, Any]:
     """Запуск DNS парсинга в фоне через Celery."""
     db = SessionLocal()
@@ -154,7 +151,7 @@ def recalc_task(self, task_id: str) -> dict[str, Any]:
 
 @celery_app.task(bind=True, name="app.tasks.parsing.full_cycle")
 def full_cycle_task(
-    self, task_id: str, categories: Optional[list[str]] = None,
+    self, task_id: str, categories: list[str] | None = None,
 ) -> dict[str, Any]:
     """Полный цикл: DNS → PassMark → recalc через Celery chain.
 

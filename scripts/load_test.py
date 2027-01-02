@@ -14,15 +14,24 @@ from random import choice, randint, uniform
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from component_hunter.core.database import SessionLocal, init_db
-from component_hunter.core.models import (
-    ProductType, Product, Model, ModelScore,
-    PriceHistory, BenefitHistory, Attribute, AttributeValue,
-)
-from component_hunter.services.component_service import ComponentService
-from component_hunter.services.compatibility import CompatibilityService
 from component_hunter.config.settings import ComponentType
-from component_hunter.core.metrics import get_last_price, get_last_score, get_last_benefit
+from component_hunter.core.database import SessionLocal, init_db
+from component_hunter.core.metrics import (
+    get_last_price,
+    get_last_score,
+)
+from component_hunter.core.models import (
+    Attribute,
+    AttributeValue,
+    BenefitHistory,
+    Model,
+    ModelScore,
+    PriceHistory,
+    Product,
+    ProductType,
+)
+from component_hunter.services.compatibility import CompatibilityService
+from component_hunter.services.component_service import ComponentService
 
 TARGET_PRODUCTS = 10_000
 TARGET_MODELS = 500

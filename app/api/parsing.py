@@ -6,23 +6,22 @@
 и через in-memory хранилище при fallback на BackgroundTasks.
 """
 import uuid
-from typing import Any, Optional
+from typing import Any
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException
 from pydantic import BaseModel
 
-from component_hunter.config.settings import DNS_CATEGORIES, CATEGORY_MAPPING
+from component_hunter.config.settings import CATEGORY_MAPPING, DNS_CATEGORIES
 from component_hunter.core.database import SessionLocal, get_setting_json
 from component_hunter.core.logging import get_logger
 from component_hunter.parsers.dns import DNSParser
-from component_hunter.parsers.passmark import PassMarkParser
+from component_hunter.workers.recalc import recalculate_scores
 from component_hunter.workers.saver import (
-    save_product_and_attributes,
-    mark_unseen_products_inactive,
     clear_seen_products,
+    mark_unseen_products_inactive,
+    save_product_and_attributes,
 )
 from component_hunter.workers.update_passmark import update_passmark_scores
-from component_hunter.workers.recalc import recalculate_scores
 
 router = APIRouter()
 logger = get_logger("api_parsing", "logs/api_parsing.log", mode="a")
@@ -32,7 +31,7 @@ _fallback_tasks: dict[str, dict[str, Any]] = {}
 
 
 class DnsParsingRequest(BaseModel):
-    categories: Optional[list[str]] = None
+    categories: list[str] | None = None
 
 
 class PassmarkRequest(BaseModel):
@@ -41,7 +40,7 @@ class PassmarkRequest(BaseModel):
 
 
 class FullCycleRequest(BaseModel):
-    categories: Optional[list[str]] = None
+    categories: list[str] | None = None
 
 
 def _set_fallback_task(task_id: str, **fields):

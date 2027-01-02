@@ -1,14 +1,20 @@
 # scripts/recalc_ram_scores.py
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from component_hunter.core.database import get_db
-from component_hunter.core.models import ProductType, Product, Model, ModelScore, AttributeValue
-from component_hunter.workers.saver import calculate_ram_score
 from component_hunter.config.attributes import ATTR_MODEL
+from component_hunter.core.database import get_db
+from component_hunter.core.models import (
+    AttributeValue,
+    Model,
+    ModelScore,
+    Product,
+    ProductType,
+)
+from component_hunter.workers.saver import calculate_ram_score
 
 
 def recalc_ram_scores():
@@ -50,7 +56,7 @@ def recalc_ram_scores():
                 model_id=model.id,
                 score=score,
                 source="ram_formula",
-                updated_at=datetime.now(timezone.utc)
+                updated_at=datetime.now(UTC)
             )
             db.add(new_score)
             print(f"✅ Обновлён скор {score:.2f} для {model.name}")

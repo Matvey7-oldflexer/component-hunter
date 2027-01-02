@@ -19,9 +19,9 @@ from pathlib import Path
 # Добавляем корень проекта в sys.path для импорта component_hunter
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from component_hunter.core.database import SessionLocal, init_db
 from component_hunter.core.backup import safe_create_backup
-from component_hunter.core.models import Product, PriceHistory
+from component_hunter.core.database import SessionLocal, init_db
+from component_hunter.core.models import PriceHistory, Product
 
 # Настройка логирования
 LOG_FILE = Path(__file__).parent.parent / "logs" / "product_activity.log"
@@ -49,8 +49,8 @@ def create_safety_backup() -> bool:
 def print_report(db, label: str):
     """Вывести статистику активных/неактивных продуктов."""
     total = db.query(Product).count()
-    active = db.query(Product).filter(Product.is_active == True).count()
-    inactive = db.query(Product).filter(Product.is_active == False).count()
+    active = db.query(Product).filter(Product.is_active).count()
+    inactive = db.query(Product).filter(~Product.is_active).count()
     logger.info(f"--- {label} ---")
     logger.info(f"Всего продуктов: {total}")
     logger.info(f"Активных: {active}")
@@ -59,7 +59,7 @@ def print_report(db, label: str):
 
 def activate_all_products(db) -> int:
     """Установить is_active=True для всех продуктов. Вернуть количество изменённых."""
-    products = db.query(Product).filter(Product.is_active == False).all()
+    products = db.query(Product).filter(~Product.is_active).all()
     count = len(products)
     for product in products:
         product.is_active = True
@@ -81,7 +81,7 @@ def deactivate_stale_products(db, days: int) -> int:
     
     products = (
         db.query(Product)
-        .filter(Product.is_active == True)
+        .filter(Product.is_active)
         .filter(
             ~Product.price_history.any(PriceHistory.timestamp >= cutoff)
         )
@@ -159,7 +159,7 @@ def main():
             logger.info("=" * 60)
             logger.info("Этап 1: Активация всех продуктов")
             logger.info("=" * 60)
-            activated = activate_all_products(db)
+            activate_all_products(db)
             print_report(db, "ПОСЛЕ активации всех")
 
         # Этап 2: Деактивация устаревших
@@ -167,7 +167,7 @@ def main():
             logger.info("=" * 60)
             logger.info(f"Этап 2: Деактивация продуктов без PriceHistory > {args.days} дней")
             logger.info("=" * 60)
-            deactivated = deactivate_stale_products(db, args.days)
+            deactivate_stale_products(db, args.days)
             print_report(db, "ПОСЛЕ деактивации устаревших")
 
         # Итоговый отчёт

@@ -5,11 +5,10 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from component_hunter.components.base import BaseComponent
 from component_hunter.core.database import SessionLocal
-from component_hunter.core.models import Product, ProductType
 from component_hunter.services.compatibility import CompatibilityService
 from component_hunter.services.component_service import ComponentService
-from component_hunter.components.base import BaseComponent
 
 router = APIRouter()
 
