@@ -1,4 +1,3 @@
-import time
 from datetime import UTC, datetime
 
 from ..calculators.benefit import update_benefit_for_product
@@ -34,8 +33,6 @@ def recalculate_scores(db) -> None:
             ("Cooler", calculate_cooler_score),
         ]
         total_types = len(type_functions)
-        start_time = time.time()
-        total_models_processed = 0
         total_models = 0
 
         # Предварительный подсчёт общего количества моделей для прогресса
@@ -112,7 +109,7 @@ def recalculate_scores(db) -> None:
 
         logger.info("✅ Пересчёт завершён!")
 
-    except Exception as e:
+    except Exception:
         logger.exception("Ошибка пересчёта")
         db.rollback()
         raise

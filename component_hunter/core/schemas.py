@@ -5,7 +5,7 @@
 """
 
 from pydantic import BaseModel, ConfigDict
-from typing import Any, Optional
+from typing import Any
 
 
 class ComponentBase(BaseModel):
@@ -16,87 +16,87 @@ class ComponentBase(BaseModel):
     id: int
     name: str
     component_type: str
-    score: Optional[float] = None
-    benefit: Optional[float] = None
-    price: Optional[float] = None
-    socket: Optional[str] = None
-    pcie_version: Optional[float] = None
+    score: float | None = None
+    benefit: float | None = None
+    price: float | None = None
+    socket: str | None = None
+    pcie_version: float | None = None
 
 
 class CPUComponentSchema(ComponentBase):
     """Схема процессора."""
 
-    tdp: Optional[int] = None
-    memory_type: Optional[str] = None
+    tdp: int | None = None
+    memory_type: str | None = None
 
 
 class GPUComponentSchema(ComponentBase):
     """Схема видеокарты."""
 
-    length: Optional[int] = None
-    power: Optional[int] = None
+    length: int | None = None
+    power: int | None = None
 
 
 class MotherboardComponentSchema(ComponentBase):
     """Схема материнской платы."""
 
-    socket: Optional[str] = None
-    pcie_version: Optional[float] = None
-    phases: Optional[int] = None
-    memory_type: Optional[str] = None
-    form_factor: Optional[str] = None
+    socket: str | None = None
+    pcie_version: float | None = None
+    phases: int | None = None
+    memory_type: str | None = None
+    form_factor: str | None = None
 
 
 class RAMComponentSchema(ComponentBase):
     """Схема оперативной памяти."""
 
-    capacity: Optional[int] = None
-    freq: Optional[int] = None
-    cl: Optional[int] = None
-    ecc: Optional[str] = None
-    heatsink: Optional[str] = None
-    channels: Optional[int] = None
+    capacity: int | None = None
+    freq: int | None = None
+    cl: int | None = None
+    ecc: str | None = None
+    heatsink: str | None = None
+    channels: int | None = None
 
 
 class PSUComponentSchema(ComponentBase):
     """Схема блока питания."""
 
-    power: Optional[int] = None
-    cert: Optional[str] = None
-    cables: Optional[str] = None
-    sleeving: Optional[str] = None
-    protections: Optional[str] = None
+    power: int | None = None
+    cert: str | None = None
+    cables: str | None = None
+    sleeving: str | None = None
+    protections: str | None = None
 
 
 class StorageComponentSchema(ComponentBase):
     """Схема накопителя."""
 
-    capacity: Optional[int] = None
-    interface: Optional[str] = None
-    read_speed: Optional[int] = None
-    write_speed: Optional[int] = None
-    tbw: Optional[int] = None
-    dwpd: Optional[float] = None
-    warranty: Optional[str] = None
+    capacity: int | None = None
+    interface: str | None = None
+    read_speed: int | None = None
+    write_speed: int | None = None
+    tbw: int | None = None
+    dwpd: float | None = None
+    warranty: str | None = None
 
 
 class CaseComponentSchema(ComponentBase):
     """Схема корпуса."""
 
-    form_factor: Optional[str] = None
-    gpu_length_max: Optional[int] = None
-    cooler_height_max: Optional[int] = None
-    fans_count: Optional[int] = None
+    form_factor: str | None = None
+    gpu_length_max: int | None = None
+    cooler_height_max: int | None = None
+    fans_count: int | None = None
 
 
 class CoolerComponentSchema(ComponentBase):
     """Схема системы охлаждения."""
 
-    tdp: Optional[int] = None
-    type: Optional[str] = None
-    noise: Optional[int] = None
-    sockets: Optional[list[str]] = None
-    height: Optional[int] = None
+    tdp: int | None = None
+    type: str | None = None
+    noise: int | None = None
+    sockets: list[str] | None = None
+    height: int | None = None
 
 
 class ComponentItem(BaseModel):
@@ -105,16 +105,16 @@ class ComponentItem(BaseModel):
 
     product_id: int
     product_name: str
-    product_price: Optional[float] = None
-    product_url: Optional[str] = None
-    image_url: Optional[str] = None
+    product_price: float | None = None
+    product_url: str | None = None
+    image_url: str | None = None
     is_active: bool = True
     component_name: str
-    score: Optional[float] = None
-    benefit: Optional[float] = None
-    socket: Optional[str] = None
-    pcie_version: Optional[float] = None
-    attrs: Optional[dict[str, str]] = None
+    score: float | None = None
+    benefit: float | None = None
+    socket: str | None = None
+    pcie_version: float | None = None
+    attrs: dict[str, str] | None = None
 
 
 class ComponentListResponse(BaseModel):
@@ -142,7 +142,7 @@ class SavedBuildBase(BaseModel):
     total_benefit: float
     total_tdp: int
     recommended_psu_power: int
-    created_at: Optional[str] = None
+    created_at: str | None = None
 
 
 class SavedBuildResponse(SavedBuildBase):
@@ -157,7 +157,7 @@ class BuildExport(BaseModel):
     total_benefit: float
     total_tdp: int
     recommended_psu_power: int
-    created_at: Optional[str] = None
+    created_at: str | None = None
     components: dict[str, Any] = {}
 
 

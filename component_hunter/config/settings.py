@@ -1,6 +1,6 @@
 # settings.py
 import os
-from enum import Enum
+from enum import StrEnum
 
 from dotenv import load_dotenv
 
@@ -94,7 +94,7 @@ PASSMARK_CATEGORY_TO_TYPE = {
 
 
 # --- Константы (не зависят от окружения) ---
-class ComponentType(str, Enum):
+class ComponentType(StrEnum):
     CPU = "CPU"
     GPU = "GPU"
     RAM = "RAM"

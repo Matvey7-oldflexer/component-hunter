@@ -4,6 +4,7 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import NullPool
+from datetime import datetime as _datetime
 
 from ..config.settings import DATABASE_URL
 from .models import Base, ChangeLog, Setting
@@ -257,10 +258,6 @@ def set_sqlite_pragma(dbapi_connection, connection_record):
         cursor.execute("PRAGMA busy_timeout=30000;")
     cursor.close()
 
-
-# --- Аудит-лог изменений (Эпик 12.4) ---
-
-from datetime import datetime as _datetime
 
 _TRACKED_TABLES = [
     "product_types",

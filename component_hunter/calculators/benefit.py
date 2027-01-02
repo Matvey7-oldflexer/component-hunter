@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from ..core.logging import get_logger
 from ..core.metrics import get_last_price
-from ..core.models import BenefitHistory, ModelScore, PriceHistory, Product
+from ..core.models import BenefitHistory, ModelScore, Product
 
 logger = get_logger("benefit", "logs/benefit.log", mode="a")
 
