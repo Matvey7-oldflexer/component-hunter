@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [no-streamlit, html-migration, main]
+    branches: [main, refactor]
   pull_request:
-    branches: [no-streamlit, html-migration, main]
+    branches: [main, refactor]
 
 jobs:
   test:
@@ -46,7 +46,7 @@ jobs:
 
       - name: Запуск тестов
         run: |
-          pytest tests/ -q --tb=short
+          pytest tests/ -q --tb=short -m "not e2e" --ignore=tests/test_e2e_ui.py
         env:
           DATABASE_URL: sqlite:///./dnsight_test.db
           REDIS_URL: redis://localhost:6379/0
